@@ -2,27 +2,48 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps</title>
   <meta name="description" content="앱 목록 · App list">
   <style>
-    :root { --bg: #f5f6f7; --card: #fff; --text: #17191c; --muted: #646b73; --line: #e3e6ea; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0e0f11; --card: #17191c; --text: #eceef1; --muted: #9aa1a9; --line: #272a2f; } }
+    :root { color-scheme: light dark; --bg: #fff; --text: #17191c; --muted: #5d646c; --line: #dfe3e7; --hover: #f3f5f7; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0e0f11; --text: #eceef1; --muted: #a3aab2; --line: #2b2f35; --hover: #1a1d21; } }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
-           background: var(--bg); color: var(--text); line-height: 1.6; word-break: keep-all; }
-    main { max-width: 880px; margin: 0 auto; padding: 56px 20px; }
-    h1 { font-size: 32px; margin: 0 0 6px; }
-    p.lead { color: var(--muted); margin: 0 0 32px; }
-    .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .app { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line);
-           border-radius: 18px; padding: 18px; color: inherit; text-decoration: none; transition: transform .15s; }
-    .app:hover { transform: translateY(-2px); }
-    .app img { width: 64px; height: 64px; border-radius: 15px; flex: none; }
-    .app b { display: block; font-size: 17px; }
-    .app span { color: var(--muted); font-size: 14px; }
-    .links { margin-top: 6px; font-size: 13px; }
-    .links a { color: var(--muted); margin-right: 10px; }
+    body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+           background: var(--bg); color: var(--text); word-break: keep-all; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #3b6cf6; outline-offset: 2px; }
+    main { max-width: 1000px; margin: 0 auto; padding: 64px 24px 80px; }
+    h1 { font-size: 40px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 36px; }
+
+    .apps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .app { display: grid; grid-template-columns: minmax(0, 1fr) 348px; gap: 24px; align-items: center;
+           padding: 14px 0; border-bottom: 1px solid var(--line); }
+
+    /* 왼쪽: 누르면 소개 페이지로 */
+    .intro { display: flex; gap: 20px; align-items: center; padding: 10px; border-radius: 20px; }
+    .intro:hover { background: var(--hover); }
+    .intro img { width: 84px; height: 84px; border-radius: 19px; flex: none; }
+    .intro b { display: block; font-size: 22px; line-height: 1.3; }
+    .intro span { display: block; }
+    .intro .en { color: var(--muted); font-size: 15px; }
+    .intro .state { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    /* 오른쪽: 모든 앱에서 같은 자리에 놓이는 메뉴 */
+    .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .links a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 6px 12px; border-radius: 12px; font-weight: 600; }
+    .links a:hover { background: var(--hover); }
+    .links small { color: var(--muted); font-size: 13px; font-weight: 400; }
+
+    @media (max-width: 800px) {
+      main { padding: 40px 16px 56px; }
+      h1 { font-size: 34px; }
+      .app { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .intro { padding: 8px 4px; gap: 16px; }
+      .intro img { width: 72px; height: 72px; border-radius: 16px; }
+      .links a { padding: 6px 4px; }
+    }
   </style>
 </head>
 <body>
@@ -30,32 +51,45 @@
     <h1>Apps</h1>
     <p class="lead">앱별 소개, 지원, 개인정보 처리방침 · Info, support and privacy for each app</p>
 
-    <div class="apps">
-      <!-- 앱 하나 = 카드 하나. 새 앱은 폴더를 만들고 아래 카드를 복사해 고치면 됩니다. -->
-      <div class="app">
-        <a href="haworthia/"><img src="haworthia/assets/icon.png" alt="Haworthia"></a>
-        <div>
-          <a href="haworthia/" style="color:inherit;text-decoration:none"><b>Haworthia</b>
-          <span>하월시아 기록 · Haworthia Journal</span></a>
-          <div class="links">
-            <a href="haworthia/support.html">지원 Support</a>
-            <a href="haworthia/privacy.html">개인정보 Privacy</a>
-            <a href="haworthia/download.html">다운로드 Download</a>
-          </div>
-        </div>
-      </div>
-      <div class="app">
-        <a href="plugmap/"><img src="plugmap/assets/icon.png" alt="PlugMap"></a>
-        <div>
-          <a href="plugmap/" style="color:inherit;text-decoration:none"><b>PlugMap</b>
-          <span>콘센트·멀티탭 기록 · Outlet &amp; Power Strip</span></a>
-          <div class="links">
-            <a href="plugmap/support.html">지원 Support</a>
-            <a href="plugmap/privacy.html">개인정보 Privacy</a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ul class="apps">
+      <!-- 앱 하나 = li 하나. 새 앱은 폴더를 만들고 li를 복사해 고치면 됩니다. -->
+      <li class="app">
+        <a class="intro" href="haworthia/">
+          <img src="haworthia/assets/icon.png" alt="">
+          <span><b>Haworthia</b>하월시아 기록<span class="en">Haworthia Journal</span></span>
+        </a>
+        <nav class="links" aria-label="Haworthia">
+          <a href="haworthia/support.html">지원<small>Support</small></a>
+          <a href="haworthia/privacy.html">개인정보<small>Privacy</small></a>
+          <a href="haworthia/download.html">다운로드<small>Download</small></a>
+        </nav>
+      </li>
+
+      <li class="app">
+        <a class="intro" href="plugmap/">
+          <img src="plugmap/assets/icon.png" alt="">
+          <span><b>PlugMap</b>콘센트·멀티탭 기록<span class="en">Outlet &amp; Power Strip</span></span>
+        </a>
+        <nav class="links" aria-label="PlugMap">
+          <a href="plugmap/support.html">지원<small>Support</small></a>
+          <a href="plugmap/privacy.html">개인정보<small>Privacy</small></a>
+          <a href="https://apps.apple.com/app/id6850085088">다운로드<small>App Store</small></a>
+        </nav>
+      </li>
+
+      <li class="app">
+        <a class="intro" href="keytally/">
+          <img src="keytally/icon.svg" alt="">
+          <!-- 출시되면 '출시 준비 중' 줄을 지우세요. -->
+          <span><b>KeyTally</b>시리얼키 나눠주기 기록<span class="en">Serial Key Handout Log</span><span class="state">출시 준비 중 · Coming soon</span></span>
+        </a>
+        <nav class="links" aria-label="KeyTally">
+          <a href="keytally/support.html">지원<small>Support</small></a>
+          <a href="keytally/privacy.html">개인정보<small>Privacy</small></a>
+          <a href="keytally/download.html">다운로드<small>Download</small></a>
+        </nav>
+      </li>
+    </ul>
   </main>
 </body>
 </html>
