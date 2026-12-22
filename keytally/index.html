@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyTally – 시리얼키를 한 사람에게 하나씩</title>
+<meta name="description" content="붙여넣은 시리얼키를 순서대로 꺼내 나눠주고, 누구에게 주었는지 기록하는 iPhone 앱입니다.">
+<meta name="theme-color" content="#2B4CDE">
+<meta property="og:title" content="KeyTally">
+<meta property="og:description" content="시리얼키를 한 줄씩, 한 사람에게 하나씩.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="">KeyTally</a>
+    <nav aria-label="주 메뉴"><a href="support.html">지원</a><a href="download.html">다운로드</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>시리얼키를 한 줄씩, 한 사람에게 하나씩</h1>
+        <p class="lead">붙여넣은 시리얼키를 순서대로 꺼내 나눠주고, 누구에게 주었는지 기록하는 iPhone 앱입니다.</p>
+        <a class="button" href="download.html">다운로드 안내</a>
+      </div>
+
+      <div class="demo" aria-label="KeyTally 체험">
+        <div class="pass">
+          <form class="ticket" id="ticket">
+            <div id="active">
+              <p class="position" id="position">1 / 4</p>
+              <p class="key" id="key">DEMO-7K2M-QX41</p>
+              <button type="button" class="copy" id="copy">복사</button>
+              <label for="name">받은 사람</label>
+              <div class="row">
+                <input id="name" autocomplete="off" placeholder="이름" maxlength="20">
+                <button class="done" id="done" disabled>완료</button>
+              </div>
+            </div>
+            <div id="finished" hidden>
+              <p class="finished">모두 나눠주었습니다</p>
+              <button type="button" class="copy" id="restart">처음부터 다시</button>
+            </div>
+          </form>
+          <svg viewBox="0 0 170 340" aria-hidden="true"><path d="M32 64 138 170 32 276" fill="none" stroke="#FFB59E" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <ul class="log" id="log" aria-live="polite"><li><span>이름을 적고 완료를 눌러보세요. 다음 키가 나옵니다.</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>붙여넣고, 나눠주고, 남깁니다</h2>
+      <p class="intro">메모장과 표를 오가며 어디까지 줬는지 세던 일을 앱 하나로 끝냅니다.</p>
+      <ol class="flow">
+        <li>
+          <div class="shot"><img src="img/paste.png" width="600" height="1304" loading="lazy" alt="여러 줄의 키를 붙여넣고 새 키, 중복, 빈 줄 개수를 확인하는 화면"></div>
+          <h3>목록째 붙여넣기</h3>
+          <p>한 줄을 키 하나로 읽습니다. 형식 제한은 없고, 중복과 빈 줄은 빼고 등록합니다.</p>
+        </li>
+        <li>
+          <div class="shot"><img src="img/distribute.png" width="600" height="1304" loading="lazy" alt="현재 키 하나와 복사 버튼, 받은 사람 이름 칸, 완료 버튼이 있는 화면"></div>
+          <h3>지금 줄 키 하나만</h3>
+          <p>화면에는 다음 순서의 키 하나만 보입니다. 복사해서 보내고, 이름을 적고 완료하면 다음 키로 넘어갑니다.</p>
+        </li>
+        <li>
+          <div class="shot"><img src="img/history.png" width="600" height="1304" loading="lazy" alt="받은 사람, 키, 완료 일시가 나열된 배포 내역 화면"></div>
+          <h3>누구에게 줬는지 기록</h3>
+          <p>받은 사람과 시각이 자동으로 남습니다. 이름이나 키로 찾고, 잘못 완료한 키는 되돌릴 수 있습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split">
+      <div>
+        <h2>플랫폼이 달라도 섞이지 않게</h2>
+        <p class="intro">앱마다, 시리얼키 이름과 플랫폼마다 묶음을 따로 만듭니다. 남은 키 수가 묶음별로 보이고, 플랫폼으로 골라 볼 수 있습니다.</p>
+        <ul class="platforms"><li>iOS</li><li>Android</li><li>Windows</li><li>macOS</li><li>직접 입력한 플랫폼</li></ul>
+      </div>
+      <div class="shot"><img src="img/bundles.png" width="600" height="1304" loading="lazy" alt="한 앱의 키 묶음이 플랫폼과 남은 키 수와 함께 나열된 화면"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>키는 비밀번호처럼 다룹니다</h2>
+      <p class="intro">쓰지 않은 시리얼키는 새어 나가면 바로 쓰일 수 있습니다. 그래서 밖으로 나갈 길을 줄였습니다.</p>
+      <dl class="guard">
+        <div><dt>서버도 계정도 없습니다</dt><dd>키와 이름은 iPhone 안에 저장됩니다. 분석이나 광고 도구도 넣지 않았습니다.</dd></div>
+        <div><dt>잠그면 파일도 잠깁니다</dt><dd>저장 파일에 iOS의 가장 높은 파일 보호 등급을 적용해, 기기가 잠긴 동안 읽을 수 없게 합니다.</dd></div>
+        <div><dt>복사한 키는 10분 뒤 만료</dt><dd>이 iPhone에서만 붙여넣을 수 있습니다. Mac에 붙여넣어야 한다면 설정에서 끌 수 있습니다.</dd></div>
+        <div><dt>앱 전환 화면에서 가림</dt><dd>다른 앱으로 넘어갈 때 화면을 덮어, 미리보기에 키가 보이지 않습니다.</dd></div>
+      </dl>
+      <p class="note">KeyTally는 본인이 배포할 권한을 가진 키를 관리하기 위한 앱입니다.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div><h2>다음 키를 줄 준비가 되었습니다</h2><p>iOS 17 이상의 iPhone에서 사용할 수 있습니다.</p></div>
+      <a class="button" href="download.html">다운로드 안내</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 KeyTally</p>
+    <nav aria-label="바닥글"><a href="download.html">다운로드</a><a href="support.html">지원</a><a href="privacy.html">개인정보 처리방침</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const keys = ['DEMO-7K2M-QX41', 'DEMO-9F3T-LW86', 'DEMO-4H8R-ZN25', 'DEMO-2C6V-BJ73'];
+  const $ = id => document.getElementById(id);
+  const ticket = $('ticket'), name = $('name'), done = $('done'), copy = $('copy'), log = $('log');
+  const hint = log.innerHTML;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, moving = false;
+
+  function render() {
+    const over = index >= keys.length;
+    $('active').hidden = over;
+    $('finished').hidden = !over;
+    if (!over) {
+      $('position').textContent = `${index + 1} / ${keys.length}`;
+      $('key').textContent = keys[index];
+    }
+    name.value = '';
+    done.disabled = true;
+    copy.textContent = '복사';
+  }
+
+  name.addEventListener('input', () => { done.disabled = !name.value.trim(); });
+
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(keys[index]);
+      copy.textContent = '복사됨';
+    } catch {
+      copy.textContent = '복사할 수 없음';
+    }
+  });
+
+  ticket.addEventListener('submit', event => {
+    event.preventDefault();
+    const person = name.value.trim();
+    if (!person || moving || index >= keys.length) return;
+    moving = true;
+
+    const item = document.createElement('li');
+    const who = document.createElement('span');
+    const key = document.createElement('code');
+    who.textContent = person;
+    key.textContent = keys[index];
+    item.append(who, key);
+    if (index === 0) log.replaceChildren();
+    log.prepend(item);
+
+    ticket.classList.add('go');
+    setTimeout(() => {
+      index += 1;
+      render();
+      ticket.classList.replace('go', 'come');
+      setTimeout(() => ticket.classList.remove('come'), 300);
+      moving = false;
+      (index < keys.length ? name : $('restart')).focus({ preventScroll: true });
+    }, still.matches ? 0 : 260);
+  });
+
+  $('restart').addEventListener('click', () => {
+    index = 0;
+    log.innerHTML = hint;
+    render();
+    name.focus({ preventScroll: true });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
