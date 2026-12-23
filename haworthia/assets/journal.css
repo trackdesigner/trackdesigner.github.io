@@ -1,0 +1,218 @@
+/* "Plant journal" design shared by index.html and whats-new.html — other pages
+   keep using style.css only. Palette from the app: the icon's olive line-leaf,
+   seed green #4CAF50, the screenshots' pale mint, forest green and Plus+ gold. */
+:root {
+  --forest: #12301f;
+  --forest-2: #1b432c;
+  --olive: #7a9112;
+  --olive-soft: #a9bf3f;
+  --seed: #4caf50;
+  --mint: #e9f4e6;
+  --paper: #fbfdf9;
+  --ink: #17231b;
+  --ink-2: #4f6155;
+  --rule: #d9e6d8;
+  --gold-a: #f1d58a;
+  --gold-b: #b88a2e;
+  --serif: "Gowun Batang", "AppleMyungjo", "Nanum Myeongjo", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mint: #131b15;
+    --paper: #0f1511;
+    --ink: #e6eee7;
+    --ink-2: #9db0a2;
+    --rule: #26332a;
+    --olive: #b3c955;
+    --olive-soft: #8ea33a;
+  }
+}
+body { background: var(--paper); color: var(--ink); }
+
+/* ── Hero ───────────────────────────────────────────── */
+.h-hero {
+  position: relative; overflow: hidden; color: #eef6ea;
+  background:
+    radial-gradient(1200px 600px at 85% 30%, rgba(76,175,80,.28), transparent 60%),
+    radial-gradient(700px 500px at 10% 110%, rgba(169,191,63,.18), transparent 60%),
+    linear-gradient(160deg, var(--forest-2) 0%, var(--forest) 70%);
+}
+.h-hero .wrap {
+  position: relative; z-index: 1; max-width: 1120px; margin: 0 auto;
+  padding: clamp(48px, 8vw, 96px) 20px clamp(56px, 8vw, 104px);
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
+}
+.rosette {
+  position: absolute; z-index: 0; width: min(900px, 120vw); aspect-ratio: 1;
+  right: -18%; top: 50%; transform: translateY(-50%); opacity: .55; pointer-events: none;
+}
+.rosette .spin { animation: grow 120s linear infinite; transform-origin: 0 0; }
+@keyframes grow { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rosette .spin { animation: none; } }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px;
+  letter-spacing: .08em; text-transform: uppercase; color: #cfe7b5;
+  border: 1px solid rgba(207,231,181,.35); border-radius: 999px; padding: 5px 12px 5px 6px; margin-bottom: 22px;
+}
+.eyebrow img { width: 22px; height: 22px; border-radius: 6px; }
+.h-hero h1 {
+  font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 6.2vw, 68px);
+  line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px;
+}
+.h-hero h1 em { font-style: normal; color: #c8e59a; }
+.h-hero .lead { font-size: clamp(16px, 2vw, 18.5px); color: rgba(238,246,234,.82); max-width: 33em; margin: 0 0 30px; }
+.h-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.h-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; font-size: 15.5px; transition: transform .15s, background .15s;
+}
+.h-btn:hover { transform: translateY(-2px); }
+.h-btn.primary { background: #c8e59a; color: var(--forest); }
+.h-btn.line { color: #eef6ea; border: 1px solid rgba(238,246,234,.4); }
+.h-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Plant label tag — the app's 식별번호 (ID tag) idea, as a hanging nursery label */
+.tag-card {
+  position: relative; justify-self: center; width: min(360px, 100%);
+  background: #fbf8ef; color: #1f2a22; border-radius: 6px 18px 18px 6px;
+  padding: 26px 26px 22px 44px; transform: rotate(-3deg);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.05);
+}
+.tag-card::before { /* punched hole */
+  content: ""; position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 50%; background: var(--forest); box-shadow: inset 0 1px 2px rgba(0,0,0,.4);
+}
+.tag-card::after { /* string */
+  content: ""; position: absolute; left: -90px; top: 50%; width: 112px; height: 1.5px;
+  background: linear-gradient(90deg, transparent, #d8c9a0); transform: rotate(8deg); transform-origin: right;
+}
+.tag-card .id { font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .12em; color: #6b7d10; }
+.tag-card .name { font-family: var(--serif); font-size: 28px; font-weight: 700; margin: 4px 0 0; line-height: 1.2; }
+.tag-card .sp { font-family: var(--serif); font-style: italic; color: #5d6b60; font-size: 15px; margin-bottom: 16px; }
+.tag-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 14px; }
+.tag-card dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: #7b8a7f; text-transform: uppercase; padding-top: 2px; }
+.tag-card dd { margin: 0; font-weight: 600; }
+.tag-card .due { color: #c2410c; }
+.tag-card .stamp {
+  position: absolute; right: 18px; top: 18px; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  letter-spacing: .1em; color: #4caf50; border: 1.5px solid currentColor; border-radius: 4px; padding: 2px 6px; transform: rotate(6deg);
+}
+
+/* ── Section scaffolding ────────────────────────────── */
+.h-main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.chapter-head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 28px; flex-wrap: wrap; }
+.chapter-head .no { font-family: var(--mono); font-size: 13px; color: var(--olive); letter-spacing: .1em; }
+.chapter-head h2 { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 38px); margin: 0; letter-spacing: -0.01em; line-height: 1.25; }
+.chapter-head p { flex: 0 0 100%; margin: 0; color: var(--ink-2); }
+.h-section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--rule); }
+.h-section:first-child { border-top: 0; }
+
+/* Field-notes strip right under the hero */
+.notes-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 16px;
+  background: var(--mint); margin-top: -36px; position: relative; z-index: 2; overflow: hidden;
+}
+.notes-strip > div { padding: 20px 22px; border-left: 1px solid var(--rule); }
+.notes-strip > div:first-child { border-left: 0; }
+.notes-strip .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--olive); text-transform: uppercase; }
+.notes-strip .v { font-family: var(--serif); font-size: 19px; font-weight: 700; margin-top: 4px; line-height: 1.35; }
+
+/* Journal entries: screenshot + numbered entries */
+.journal { display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.journal.flip { grid-template-columns: 1fr 280px; }
+.journal.flip .shot { order: 2; }
+.shot { position: sticky; top: 90px; }
+.shot img { width: 100%; border-radius: 26px; box-shadow: 0 24px 50px -24px rgba(18,48,31,.45); border: 1px solid var(--rule); }
+.entries { display: grid; gap: 0; }
+.entry { display: grid; grid-template-columns: 64px 1fr; gap: 4px 18px; padding: 22px 0; border-bottom: 1px dashed var(--rule); }
+.entry:first-child { padding-top: 4px; }
+.entry:last-child { border-bottom: 0; }
+.entry .n { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--olive); padding-top: 5px; letter-spacing: .06em; }
+.entry h3 { margin: 0 0 4px; font-size: 19px; letter-spacing: -0.01em; }
+.entry p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.entry .n + div { min-width: 0; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .05em;
+  border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 3px; }
+.pill.new { background: var(--seed); color: #fff; }
+.pill.os { border: 1px solid var(--rule); color: var(--ink-2); }
+.pill.plus { border: 1px solid var(--gold-b); color: var(--gold-b); }
+@media (prefers-color-scheme: dark) { .pill.plus { border-color: var(--gold-a); color: var(--gold-a); } }
+
+/* Seasonal watering guide — the same numbers the app's 설정 shows */
+.seasons { margin-top: 26px; border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px; background: var(--mint); }
+.seasons .cap { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--olive); text-transform: uppercase; margin-bottom: 12px; }
+.srow { display: grid; grid-template-columns: 74px 1fr 120px; align-items: center; gap: 12px; padding: 6px 0; font-size: 14.5px; }
+.srow b { font-weight: 700; }
+.srow .bar { position: relative; height: 10px; background: var(--rule); border-radius: 999px; overflow: hidden; }
+.srow .bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; }
+.srow .bar i.base { background: color-mix(in srgb, var(--seed) 28%, transparent); }
+.srow .bar i.rng { background: var(--seed); }
+.srow .bar i.more { background: linear-gradient(90deg, var(--seed) 55%, transparent); }
+.seasons .axis { display: grid; grid-template-columns: 74px 1fr 120px; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--ink-2); margin-top: 4px; }
+.seasons .axis span:nth-child(2) { display: flex; justify-content: space-between; }
+.srow .d { font-family: var(--mono); font-size: 13px; color: var(--ink-2); text-align: right; }
+
+/* Hangul has no mono face here — Korean labels use the body font instead */
+.k[lang="ko"], .cap[lang="ko"], .srow .d[lang="ko"], figcaption[lang="ko"], .price-note[lang="ko"], .tag-card dl[lang="ko"] dt {
+  font-family: inherit; letter-spacing: 0; text-transform: none;
+}
+
+/* Gallery */
+.reel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; margin: 0 -4px; }
+.reel figure { margin: 0; flex: none; width: 230px; scroll-snap-align: start; }
+.reel img { width: 100%; border-radius: 22px; border: 1px solid var(--rule); }
+.reel figcaption { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-top: 8px; letter-spacing: .04em; }
+
+/* Plus+ — gold-rim, like the Plus+ app icon */
+.plus-card {
+  position: relative; border-radius: 28px; padding: 2px;
+  background: linear-gradient(135deg, var(--gold-a), var(--gold-b) 45%, #6e5317 70%, var(--gold-a));
+}
+.plus-card .in {
+  border-radius: 26px; padding: clamp(26px, 4vw, 44px);
+  background: radial-gradient(600px 300px at 100% 0%, rgba(241,213,138,.14), transparent 60%), linear-gradient(160deg, #221c0e, #100d07);
+  color: #f1e8d0; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start;
+}
+.plus-card img { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+.plus-card h3 { font-family: var(--serif); color: var(--gold-a); font-size: clamp(22px, 3vw, 28px); margin: 0 0 10px; line-height: 1.3; }
+.plus-card p { margin: 0 0 14px; color: #d9ccae; }
+.plus-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.plus-card li { padding-left: 26px; position: relative; color: #efe4c8; }
+.plus-card li::before { content: "✦"; position: absolute; left: 0; color: var(--gold-a); }
+.plus-card .price-note { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: #c7b48a; margin-top: 18px; }
+.compare-wrap { margin-top: 22px; overflow-x: auto; }
+table.compare { background: var(--paper); }
+table.compare th, table.compare td { border-color: var(--rule); }
+
+/* Download */
+.get { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+  background: var(--forest); color: #eef6ea; border-radius: 28px; padding: clamp(28px, 5vw, 52px); position: relative; overflow: hidden; }
+.get h2 { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 36px); margin: 0 0 10px; line-height: 1.25; }
+.get p { margin: 0; color: rgba(238,246,234,.78); }
+.get .stores { position: relative; z-index: 1; grid-template-columns: 1fr; }
+.get .store { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #eef6ea; }
+.get .store span { color: rgba(238,246,234,.7); }
+.get .store .glyph { background: #c8e59a; color: var(--forest); }
+.get .rosette { width: 520px; right: -160px; opacity: .35; }
+
+@media (max-width: 900px) {
+  .h-hero .wrap { grid-template-columns: 1fr; }
+  .tag-card { justify-self: start; margin-left: 40px; }
+  .journal, .journal.flip { grid-template-columns: 1fr; }
+  .journal.flip .shot { order: 0; }
+  .shot { position: static; max-width: 260px; }
+  .notes-strip { grid-template-columns: repeat(2, 1fr); }
+  .notes-strip > div:nth-child(3) { border-left: 0; }
+  .notes-strip > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .get { grid-template-columns: 1fr; }
+  .plus-card .in { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .tag-card { margin-left: 24px; width: calc(100% - 24px); }
+  .entry { grid-template-columns: 1fr; }
+  .entry .n { padding-top: 0; }
+  .srow, .seasons .axis { grid-template-columns: 56px 1fr 96px; }
+  .notes-strip .v { font-size: 17px; }
+}
