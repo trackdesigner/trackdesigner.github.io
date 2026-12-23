@@ -6,7 +6,7 @@
   <title>Haworthia: 나만의 하월시아 기록</title>
   <meta name="title-ko" content="Haworthia: 나만의 하월시아 기록">
   <meta name="title-en" content="Haworthia: Your Haworthia Journal">
-  <meta name="description" content="하월시아 개체별 기록, 성장 사진 타임라인, 물주기 캘린더와 알림, Apple 날씨 기반 관리 코멘트, 실생·자구 기록까지 한 곳에서. Plant profiles, growth photos, watering, weather and breeding records for Haworthia.">
+  <meta name="description" content="하월시아 개체별 기록, 성장 사진 타임라인, 물주기 캘린더와 알림, Apple 날씨 기반 관리 코멘트, 실생·자구 기록까지 한 곳에서. Plant profiles, growth photos, watering, weather, seedling and offset records for Haworthia.">
   <meta name="theme-color" content="#12301f">
   <meta property="og:title" content="Haworthia: 나만의 하월시아 기록">
   <meta property="og:description" content="물주기 · 성장 사진 · 실생 기록을 한 곳에서">
@@ -19,226 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/lang.js"></script>
-  <style>
-    /* Home page only — the other pages keep using assets/style.css as is.
-       Palette taken from the app: the icon's olive line-leaf, seed green #4CAF50,
-       the screenshots' pale mint, the forest-green banner and Plus+ gold. */
-    :root {
-      --forest: #12301f;
-      --forest-2: #1b432c;
-      --olive: #7a9112;
-      --olive-soft: #a9bf3f;
-      --seed: #4caf50;
-      --mint: #e9f4e6;
-      --paper: #fbfdf9;
-      --ink: #17231b;
-      --ink-2: #4f6155;
-      --rule: #d9e6d8;
-      --gold-a: #f1d58a;
-      --gold-b: #b88a2e;
-      --serif: "Gowun Batang", "AppleMyungjo", "Nanum Myeongjo", serif;
-      --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --mint: #131b15;
-        --paper: #0f1511;
-        --ink: #e6eee7;
-        --ink-2: #9db0a2;
-        --rule: #26332a;
-        --olive: #b3c955;
-        --olive-soft: #8ea33a;
-      }
-    }
-    body { background: var(--paper); color: var(--ink); }
-
-    /* ── Hero ───────────────────────────────────────────── */
-    .h-hero {
-      position: relative; overflow: hidden; color: #eef6ea;
-      background:
-        radial-gradient(1200px 600px at 85% 30%, rgba(76,175,80,.28), transparent 60%),
-        radial-gradient(700px 500px at 10% 110%, rgba(169,191,63,.18), transparent 60%),
-        linear-gradient(160deg, var(--forest-2) 0%, var(--forest) 70%);
-    }
-    .h-hero .wrap {
-      position: relative; z-index: 1; max-width: 1120px; margin: 0 auto;
-      padding: clamp(48px, 8vw, 96px) 20px clamp(56px, 8vw, 104px);
-      display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
-    }
-    .rosette {
-      position: absolute; z-index: 0; width: min(900px, 120vw); aspect-ratio: 1;
-      right: -18%; top: 50%; transform: translateY(-50%); opacity: .55; pointer-events: none;
-    }
-    .rosette .spin { animation: grow 120s linear infinite; transform-origin: 0 0; }
-    @keyframes grow { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .rosette .spin { animation: none; } }
-
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px;
-      letter-spacing: .08em; text-transform: uppercase; color: #cfe7b5;
-      border: 1px solid rgba(207,231,181,.35); border-radius: 999px; padding: 5px 12px 5px 6px; margin-bottom: 22px;
-    }
-    .eyebrow img { width: 22px; height: 22px; border-radius: 6px; }
-    .h-hero h1 {
-      font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 6.2vw, 68px);
-      line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px;
-    }
-    .h-hero h1 em { font-style: normal; color: #c8e59a; }
-    .h-hero .lead { font-size: clamp(16px, 2vw, 18.5px); color: rgba(238,246,234,.82); max-width: 33em; margin: 0 0 30px; }
-    .h-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .h-btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
-      font-weight: 700; text-decoration: none; font-size: 15.5px; transition: transform .15s, background .15s;
-    }
-    .h-btn:hover { transform: translateY(-2px); }
-    .h-btn.primary { background: #c8e59a; color: var(--forest); }
-    .h-btn.line { color: #eef6ea; border: 1px solid rgba(238,246,234,.4); }
-    .h-btn svg { width: 18px; height: 18px; fill: currentColor; }
-
-    /* Plant label tag — the app's 식별번호 (ID tag) idea, as a hanging nursery label */
-    .tag-card {
-      position: relative; justify-self: center; width: min(360px, 100%);
-      background: #fbf8ef; color: #1f2a22; border-radius: 6px 18px 18px 6px;
-      padding: 26px 26px 22px 44px; transform: rotate(-3deg);
-      box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.05);
-    }
-    .tag-card::before { /* punched hole */
-      content: ""; position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
-      border-radius: 50%; background: var(--forest); box-shadow: inset 0 1px 2px rgba(0,0,0,.4);
-    }
-    .tag-card::after { /* string */
-      content: ""; position: absolute; left: -90px; top: 50%; width: 112px; height: 1.5px;
-      background: linear-gradient(90deg, transparent, #d8c9a0); transform: rotate(8deg); transform-origin: right;
-    }
-    .tag-card .id { font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .12em; color: #6b7d10; }
-    .tag-card .name { font-family: var(--serif); font-size: 28px; font-weight: 700; margin: 4px 0 0; line-height: 1.2; }
-    .tag-card .sp { font-family: var(--serif); font-style: italic; color: #5d6b60; font-size: 15px; margin-bottom: 16px; }
-    .tag-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 14px; }
-    .tag-card dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: #7b8a7f; text-transform: uppercase; padding-top: 2px; }
-    .tag-card dd { margin: 0; font-weight: 600; }
-    .tag-card .due { color: #c2410c; }
-    .tag-card .stamp {
-      position: absolute; right: 18px; top: 18px; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
-      letter-spacing: .1em; color: #4caf50; border: 1.5px solid currentColor; border-radius: 4px; padding: 2px 6px; transform: rotate(6deg);
-    }
-
-    /* ── Section scaffolding ────────────────────────────── */
-    .h-main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    .chapter-head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 28px; flex-wrap: wrap; }
-    .chapter-head .no { font-family: var(--mono); font-size: 13px; color: var(--olive); letter-spacing: .1em; }
-    .chapter-head h2 { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 38px); margin: 0; letter-spacing: -0.01em; line-height: 1.25; }
-    .chapter-head p { flex: 0 0 100%; margin: 0; color: var(--ink-2); }
-    .h-section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--rule); }
-    .h-section:first-child { border-top: 0; }
-
-    /* Field-notes strip right under the hero */
-    .notes-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 16px;
-      background: var(--mint); margin-top: -36px; position: relative; z-index: 2; overflow: hidden;
-    }
-    .notes-strip > div { padding: 20px 22px; border-left: 1px solid var(--rule); }
-    .notes-strip > div:first-child { border-left: 0; }
-    .notes-strip .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--olive); text-transform: uppercase; }
-    .notes-strip .v { font-family: var(--serif); font-size: 19px; font-weight: 700; margin-top: 4px; line-height: 1.35; }
-
-    /* Journal entries: screenshot + numbered entries */
-    .journal { display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
-    .journal.flip { grid-template-columns: 1fr 280px; }
-    .journal.flip .shot { order: 2; }
-    .shot { position: sticky; top: 90px; }
-    .shot img { width: 100%; border-radius: 26px; box-shadow: 0 24px 50px -24px rgba(18,48,31,.45); border: 1px solid var(--rule); }
-    .entries { display: grid; gap: 0; }
-    .entry { display: grid; grid-template-columns: 64px 1fr; gap: 4px 18px; padding: 22px 0; border-bottom: 1px dashed var(--rule); }
-    .entry:first-child { padding-top: 4px; }
-    .entry:last-child { border-bottom: 0; }
-    .entry .n { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--olive); padding-top: 5px; letter-spacing: .06em; }
-    .entry h3 { margin: 0 0 4px; font-size: 19px; letter-spacing: -0.01em; }
-    .entry p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
-    .entry .n + div { min-width: 0; }
-    .pill { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .05em;
-      border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 3px; }
-    .pill.new { background: var(--seed); color: #fff; }
-    .pill.os { border: 1px solid var(--rule); color: var(--ink-2); }
-    .pill.plus { border: 1px solid var(--gold-b); color: var(--gold-b); }
-    @media (prefers-color-scheme: dark) { .pill.plus { border-color: var(--gold-a); color: var(--gold-a); } }
-
-    /* Seasonal watering guide — the same numbers the app's 설정 shows */
-    .seasons { margin-top: 26px; border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px; background: var(--mint); }
-    .seasons .cap { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--olive); text-transform: uppercase; margin-bottom: 12px; }
-    .srow { display: grid; grid-template-columns: 74px 1fr 120px; align-items: center; gap: 12px; padding: 6px 0; font-size: 14.5px; }
-    .srow b { font-weight: 700; }
-    .srow .bar { position: relative; height: 10px; background: var(--rule); border-radius: 999px; overflow: hidden; }
-    .srow .bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; }
-    .srow .bar i.base { background: color-mix(in srgb, var(--seed) 28%, transparent); }
-    .srow .bar i.rng { background: var(--seed); }
-    .srow .bar i.more { background: linear-gradient(90deg, var(--seed) 55%, transparent); }
-    .seasons .axis { display: grid; grid-template-columns: 74px 1fr 120px; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--ink-2); margin-top: 4px; }
-    .seasons .axis span:nth-child(2) { display: flex; justify-content: space-between; }
-    .srow .d { font-family: var(--mono); font-size: 13px; color: var(--ink-2); text-align: right; }
-
-    /* Hangul has no mono face here — Korean labels use the body font instead */
-    .k[lang="ko"], .cap[lang="ko"], .srow .d[lang="ko"], figcaption[lang="ko"], .price-note[lang="ko"], .tag-card dl[lang="ko"] dt {
-      font-family: inherit; letter-spacing: 0; text-transform: none;
-    }
-
-    /* Gallery */
-    .reel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; margin: 0 -4px; }
-    .reel figure { margin: 0; flex: none; width: 230px; scroll-snap-align: start; }
-    .reel img { width: 100%; border-radius: 22px; border: 1px solid var(--rule); }
-    .reel figcaption { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-top: 8px; letter-spacing: .04em; }
-
-    /* Plus+ — gold-rim, like the Plus+ app icon */
-    .plus-card {
-      position: relative; border-radius: 28px; padding: 2px;
-      background: linear-gradient(135deg, var(--gold-a), var(--gold-b) 45%, #6e5317 70%, var(--gold-a));
-    }
-    .plus-card .in {
-      border-radius: 26px; padding: clamp(26px, 4vw, 44px);
-      background: radial-gradient(600px 300px at 100% 0%, rgba(241,213,138,.14), transparent 60%), linear-gradient(160deg, #221c0e, #100d07);
-      color: #f1e8d0; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start;
-    }
-    .plus-card img { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
-    .plus-card h3 { font-family: var(--serif); color: var(--gold-a); font-size: clamp(22px, 3vw, 28px); margin: 0 0 10px; line-height: 1.3; }
-    .plus-card p { margin: 0 0 14px; color: #d9ccae; }
-    .plus-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .plus-card li { padding-left: 26px; position: relative; color: #efe4c8; }
-    .plus-card li::before { content: "✦"; position: absolute; left: 0; color: var(--gold-a); }
-    .plus-card .price-note { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: #c7b48a; margin-top: 18px; }
-    .compare-wrap { margin-top: 22px; overflow-x: auto; }
-    table.compare { background: var(--paper); }
-    table.compare th, table.compare td { border-color: var(--rule); }
-
-    /* Download */
-    .get { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
-      background: var(--forest); color: #eef6ea; border-radius: 28px; padding: clamp(28px, 5vw, 52px); position: relative; overflow: hidden; }
-    .get h2 { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 36px); margin: 0 0 10px; line-height: 1.25; }
-    .get p { margin: 0; color: rgba(238,246,234,.78); }
-    .get .stores { position: relative; z-index: 1; grid-template-columns: 1fr; }
-    .get .store { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #eef6ea; }
-    .get .store span { color: rgba(238,246,234,.7); }
-    .get .store .glyph { background: #c8e59a; color: var(--forest); }
-    .get .rosette { width: 520px; right: -160px; opacity: .35; }
-
-    @media (max-width: 900px) {
-      .h-hero .wrap { grid-template-columns: 1fr; }
-      .tag-card { justify-self: start; margin-left: 40px; }
-      .journal, .journal.flip { grid-template-columns: 1fr; }
-      .journal.flip .shot { order: 0; }
-      .shot { position: static; max-width: 260px; }
-      .notes-strip { grid-template-columns: repeat(2, 1fr); }
-      .notes-strip > div:nth-child(3) { border-left: 0; }
-      .notes-strip > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-      .get { grid-template-columns: 1fr; }
-      .plus-card .in { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      .tag-card { margin-left: 24px; width: calc(100% - 24px); }
-      .entry { grid-template-columns: 1fr; }
-      .entry .n { padding-top: 0; }
-      .srow, .seasons .axis { grid-template-columns: 56px 1fr 96px; }
-      .notes-strip .v { font-size: 17px; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/journal.css">
 </head>
 <body>
   <header class="topbar">
@@ -246,7 +27,7 @@
       <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>Haworthia</span></a>
       <nav class="nav">
         <a href="index.html" aria-current="page"><span lang="ko">소개</span><span lang="en">Home</span></a>
-        <a href="whats-new.html"><span lang="ko">3.0 소식</span><span lang="en">What's new</span></a>
+        <a href="whats-new.html"><span lang="ko">새 소식</span><span lang="en">What's new</span></a>
         <a href="download.html"><span lang="ko">다운로드</span><span lang="en">Download</span></a>
         <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
         <a href="privacy.html"><span lang="ko">개인정보</span><span lang="en">Privacy</span></a>
@@ -313,7 +94,7 @@
         <h1 lang="ko">내 하월시아,<br><em>제대로</em> 기록하다</h1>
         <h1 lang="en">Your Haworthia,<br><em>properly</em> recorded</h1>
         <p class="lead" lang="ko">"이 개체 언제 물 줬더라?" 이제 메모장과 사진첩을 뒤지지 마세요. 개체마다 식별번호를 달고, 자라는 모습과 물주기, 실생부터 자구까지 한 권의 기록 노트처럼 남깁니다.</p>
-        <p class="lead" lang="en">"When did I last water this one?" Stop digging through notes and camera rolls. Tag every plant and keep its growth, watering, crosses and offsets together like one field journal.</p>
+        <p class="lead" lang="en">"When did I last water this one?" Stop digging through notes and camera rolls. Tag every plant and keep its growth, watering, seedlings and offsets together like one field journal.</p>
         <div class="h-cta">
           <a class="h-btn primary" href="ios.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.38 1.95-3.53 2.04-3.59-1.11-1.62-2.84-1.85-3.46-1.87-1.47-.15-2.88.87-3.62.87-.75 0-1.9-.85-3.12-.83-1.6.02-3.08.93-3.9 2.37-1.67 2.89-.43 7.16 1.19 9.5.79 1.15 1.73 2.43 2.97 2.39 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.75 1.28-.02 2.09-1.17 2.87-2.32.91-1.33 1.28-2.62 1.3-2.69-.03-.01-2.49-.96-2.45-3.81zM14.01 5.6c.65-.8 1.1-1.9.98-3-.95.04-2.1.64-2.78 1.43-.61.7-1.15 1.83-1 2.91 1.06.08 2.14-.54 2.8-1.34z"/></svg><span lang="ko">App Store</span><span lang="en">App Store</span></a>
           <a class="h-btn line" href="android.html"><span lang="ko">Google Play</span><span lang="en">Google Play</span></a>
@@ -347,11 +128,11 @@
   <main class="h-main">
     <div class="notes-strip">
       <div><div class="k" lang="ko">기록</div><div class="k" lang="en">Record</div>
-        <div class="v" lang="ko">개체 · 사진 · 분갈이 · 실생</div><div class="v" lang="en">Plants · photos · events</div></div>
+        <div class="v" lang="ko">개체 · 사진 · 분갈이 · 실생</div><div class="v" lang="en">Plants · photos · repotting · seedlings</div></div>
       <div><div class="k" lang="ko">돌봄</div><div class="k" lang="en">Care</div>
         <div class="v" lang="ko">물주기 · 날씨 · 알림</div><div class="v" lang="en">Watering · weather · reminders</div></div>
       <div><div class="k" lang="ko">번식</div><div class="k" lang="en">Propagate</div>
-        <div class="v" lang="ko">자구 · 잎꽂이</div><div class="v" lang="en">Crosses · seedlings · offsets</div></div>
+        <div class="v" lang="ko">자구 · 잎꽂이</div><div class="v" lang="en">Offsets · leaf cuttings</div></div>
       <div><div class="k" lang="ko">보관</div><div class="k" lang="en">Keep</div>
         <div class="v" lang="ko">백업 · 잠금 · Plus+</div><div class="v" lang="en">Backup · lock · Plus+</div></div>
     </div>
@@ -429,15 +210,15 @@
     <section class="h-section">
       <div class="chapter-head">
         <span class="no">03 / PROPAGATE</span>
-        <h2 lang="ko">실생부터 자구까지, 하나의 계보로</h2><h2 lang="en">From cross to offset, as a lineage</h2>
+        <h2 lang="ko">실생부터 자구까지, 하나의 계보로</h2><h2 lang="en">From seedling to offset, one lineage</h2>
         <p lang="ko">모주·부주와 진행 단계를 따라가며 결실률과 발아율을 계산하고, 자구는 모주 아래에 깔끔하게 묶어 둡니다.</p>
-        <p lang="en">Follow each cross through its stages with fruiting and germination rates, and keep offsets neatly under their parent.</p>
+        <p lang="en">Follow each seedling batch through its stages with fruiting and germination rates, and keep offsets neatly under their parent.</p>
       </div>
       <div class="journal">
         <div class="shot"><img src="assets/shot4.jpg" alt="실생 기록 화면" loading="lazy" width="540" height="1171"></div>
         <div class="entries">
           <div class="entry"><span class="n">03.1</span><div>
-            <h3 lang="ko">실생 기록</h3><h3 lang="en">Breeding &amp; seedlings</h3>
+            <h3 lang="ko">실생 기록</h3><h3 lang="en">Seedling records</h3>
             <p lang="ko">수분, 결실, 채종, 파종, 선별 단계를 기록하면 결실률과 발아율을 자동으로 계산합니다.</p>
             <p lang="en">Track pollination, pods, harvest, sowing and selection, with fruiting and germination rates calculated for you.</p></div></div>
           <div class="entry"><span class="n">03.2</span><div>
@@ -462,7 +243,7 @@
         <figure><img src="assets/shot1.jpg" alt="홈 화면" loading="lazy" width="540" height="1171"><figcaption lang="ko">홈 · 오늘의 돌봄</figcaption><figcaption lang="en">Home · today's care</figcaption></figure>
         <figure><img src="assets/shot2.jpg" alt="사진 타임라인" loading="lazy" width="540" height="1171"><figcaption lang="ko">사진 타임라인</figcaption><figcaption lang="en">Photo timeline</figcaption></figure>
         <figure><img src="assets/shot3.jpg" alt="물주기 캘린더" loading="lazy" width="540" height="1171"><figcaption lang="ko">물주기 캘린더</figcaption><figcaption lang="en">Watering calendar</figcaption></figure>
-        <figure><img src="assets/shot4.jpg" alt="실생 기록" loading="lazy" width="540" height="1171"><figcaption lang="ko">실생 기록</figcaption><figcaption lang="en">Breeding log</figcaption></figure>
+        <figure><img src="assets/shot4.jpg" alt="실생 기록" loading="lazy" width="540" height="1171"><figcaption lang="ko">실생 기록</figcaption><figcaption lang="en">Seedling log</figcaption></figure>
         <figure><img src="assets/shot5.jpg" alt="식물 목록" loading="lazy" width="540" height="1171"><figcaption lang="ko">내 식물</figcaption><figcaption lang="en">My plants</figcaption></figure>
         <figure><img src="assets/shot6.jpg" alt="잠금 화면 (iPhone)" loading="lazy" width="540" height="1171"><figcaption lang="ko">잠금 화면 · iPhone</figcaption><figcaption lang="en">Lock Screen · iPhone</figcaption></figure>
       </div>
@@ -481,7 +262,7 @@
         <div>
           <h3 lang="ko">Haworthia Plus+ — 한 번 구매로 평생</h3><h3 lang="en">Haworthia Plus+ — buy once, keep for good</h3>
           <p lang="ko">구독이 아니고, 로그인도 필요 없어요. <br>구매한 스토어 계정이 곧 내 계정이라, 새 기기에서 <b>구입 복원</b> 한 번이면 기록과 사진이 그대로 돌아옵니다.</p>
-          <p lang="en">Not a subscription, and no account to sign in to. The store account you bought it with is your account, so one tap on <b>Restore Purchases</b> on a new device brings back your records and photos.</p>
+          <p lang="en">Not a subscription, and no account to sign in to. <br>The store account you bought it with is your account, so one tap on <b>Restore Purchases</b> on a new device brings back your records and photos.</p>
           <ul lang="ko">
             <li>사진까지 전체 백업, 새 기기에서 즉시 복원</li>
             <li>골드 테두리 앱 아이콘</li>
@@ -505,7 +286,7 @@
             <th class="plus-col">Plus+</th>
           </tr></thead>
           <tbody>
-            <tr><td><span lang="ko">개체·사진·물주기·실생·이벤트 기록</span><span lang="en">Plants, photos, watering, breeding, events</span></td><td>✓</td><td class="plus-col">✓</td></tr>
+            <tr><td><span lang="ko">개체·사진·물주기·실생·이벤트 기록</span><span lang="en">Plants, photos, watering, seedlings, events</span></td><td>✓</td><td class="plus-col">✓</td></tr>
             <tr><td><span lang="ko">물주기 알림 · 날씨</span><span lang="en">Watering reminders · weather</span></td><td>✓</td><td class="plus-col">✓</td></tr>
             <tr><td><span lang="ko">잠금 화면 · 다이나믹 아일랜드 사진</span><span lang="en">Lock Screen · Dynamic Island photo</span><span class="tag-ios">iPhone</span></td><td>✓</td><td class="plus-col"><span lang="ko">✓ 골드 표시</span><span lang="en">✓ gold style</span></td></tr>
             <tr><td><span lang="ko">기록 백업 (백업 키로 복구)</span><span lang="en">Record backup (restore with backup key)</span></td><td>✓</td><td class="plus-col">✓</td></tr>
