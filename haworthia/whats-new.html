@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Haworthia 새 소식 · 3.2.0</title>
+  <meta name="title-ko" content="Haworthia 새 소식 · 3.2.0">
+  <meta name="title-en" content="What's new in Haworthia · 3.2.0">
+  <meta name="description" content="Haworthia 3.2.0: Liquid Glass 탭 바, Plus+ 회원끼리 서로의 온실을 둘러보는 온실 산책, 전환 코드로 다른 기기에 기록과 Plus+를 옮기는 기기 전환.">
+  <meta name="theme-color" content="#12301f">
+  <meta property="og:title" content="Haworthia 새 소식 · 3.2.0">
+  <meta property="og:description" content="Liquid Glass · 온실 산책 · 기기 전환">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/journal.css">
+  <script src="assets/lang.js"></script>
+  <style>
+    /* Release timeline: a sticky version label on the left, entries on the right */
+    .release { display: grid; grid-template-columns: 220px 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+    .release .ver { position: sticky; top: 90px; }
+    .release .ver .v { font-family: var(--mono); font-weight: 600; font-size: clamp(30px, 4vw, 40px); letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; }
+    .release .ver .date { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 8px; letter-spacing: .04em; }
+    .release .ver .kind { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .08em;
+      border-radius: 999px; padding: 2px 10px; border: 1px solid var(--rule); color: var(--ink-2); }
+    .release .ver .kind.latest { background: var(--seed); border-color: var(--seed); color: #fff; }
+    .release .ver .kind.plus { border-color: var(--gold-b); color: var(--gold-b); }
+    @media (prefers-color-scheme: dark) { .release .ver .kind.plus { border-color: var(--gold-a); color: var(--gold-a); } }
+    .release .ver p { margin: 14px 0 0; color: var(--ink-2); font-size: 14.5px; }
+    .release + .release { margin-top: clamp(48px, 7vw, 80px); padding-top: clamp(48px, 7vw, 80px); border-top: 1px solid var(--rule); }
+    .release .ver .date[lang="ko"] { font-family: inherit; letter-spacing: 0; }
+    .entry h3 .was { font-weight: 400; color: var(--ink-2); font-size: 15px; }
+    .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .before-after div { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--ink-2); background: var(--paper); }
+    .before-after div.after { border-color: color-mix(in srgb, var(--seed) 55%, var(--rule)); background: var(--mint); color: var(--ink); }
+    .before-after b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--olive); margin-bottom: 2px; }
+    .before-after b[lang="ko"] { font-family: inherit; letter-spacing: 0; text-transform: none; }
+    .release .plus-card { margin-top: 26px; }
+    .release .plus-card .in { grid-template-columns: auto 1fr; }
+
+    .h-hero.slim .wrap { padding-bottom: clamp(64px, 8vw, 96px); }
+    .tag-card .rel li { margin: 0 0 6px; }
+    .tag-card ul.rel { margin: 4px 0 0; padding-left: 18px; font-size: 14.5px; font-weight: 600; }
+    @media (max-width: 900px) {
+      .release { grid-template-columns: 1fr; }
+      .release .ver { position: static; }
+      .release .plus-card .in { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) { .before-after { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>Haworthia</span></a>
+      <nav class="nav">
+        <a href="index.html"><span lang="ko">소개</span><span lang="en">Home</span></a>
+        <a href="whats-new.html" aria-current="page"><span lang="ko">새 소식</span><span lang="en">What's new</span></a>
+        <a href="download.html"><span lang="ko">다운로드</span><span lang="en">Download</span></a>
+        <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
+        <a href="privacy.html"><span lang="ko">개인정보</span><span lang="en">Privacy</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="h-hero slim">
+    <svg class="rosette" viewBox="-300 -300 600 600" aria-hidden="true">
+      <defs>
+        <g id="leaf">
+          <path fill="#bfe8a0" fill-opacity=".06" stroke="#a9bf3f" stroke-width="1.1" vector-effect="non-scaling-stroke" d="M0 0 C 30 -40, 34 -120, 0 -200 C -34 -120, -30 -40, 0 0 Z"/>
+          <path fill="#e9ffd6" fill-opacity=".2" stroke="#d7ec9c" stroke-width=".8" vector-effect="non-scaling-stroke" d="M0 -150 C 12 -165, 10 -182, 0 -196 C -10 -182, -12 -165, 0 -150 Z"/>
+          <path fill="none" stroke="#a9bf3f" stroke-opacity=".55" stroke-width=".7" vector-effect="non-scaling-stroke" d="M0 -20 L0 -150 M0 -60 L14 -86 M0 -60 L-14 -86 M0 -100 L11 -122 M0 -100 L-11 -122"/>
+        </g>
+      </defs>
+      <g class="spin">
+        <use href="#leaf" class="r1" transform="rotate(0.0) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(27.7) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(55.4) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(83.1) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(110.8) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(138.5) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(166.2) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(193.8) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(221.5) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(249.2) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(276.9) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(304.6) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(332.3) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r2" transform="rotate(16.0) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(48.7) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(81.5) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(114.2) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(146.9) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(179.6) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(212.4) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(245.1) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(277.8) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(310.5) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(343.3) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r3" transform="rotate(8.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(53.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(98.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(143.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(188.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(233.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(278.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(323.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r4" transform="rotate(30.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(102.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(174.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(246.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(318.0) scale(0.80 0.42)"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow"><img src="assets/icon.png" alt=""><span>Haworthia · Changelog</span></div>
+        <h1 lang="ko">3.2.0,<br>다른 <em>온실</em>로<br><em>산책</em>을 떠나요</h1>
+        <h1 lang="en">3.2.0:<br>take a <em>walk</em><br>through other <em>greenhouses</em></h1>
+        <p class="lead" lang="ko">Plus+ 회원끼리 서로의 온실을 둘러보고, 전환 코드 하나로 기록과 Plus+를 새 기기에 옮겨요. 하단 바는 iOS 26의 Liquid Glass로 새로 바뀌었어요.</p>
+        <p class="lead" lang="en">Plus+ members can browse each other's greenhouses, and a single transfer code moves your records and Plus+ to a new device. The tab bar is now iOS 26's Liquid Glass.</p>
+        <div class="h-cta">
+          <a class="h-btn primary" href="download.html"><span lang="ko">지금 업데이트</span><span lang="en">Update now</span></a>
+          <a class="h-btn line" href="#v310"><span lang="ko">3.1 소식 보기</span><span lang="en">See 3.1</span></a>
+        </div>
+      </div>
+
+      <div class="tag-card" aria-label="3.2.0 요약">
+        <span class="stamp">IMP</span>
+        <div class="id">v3.2.0 · 2026.12.25</div>
+        <div class="name" lang="ko">이번 업데이트</div><div class="name" lang="en">In this update</div>
+        <div class="sp">Haworthia Plant Journal</div>
+        <ul class="rel" lang="ko">
+          <li>Liquid Glass 탭 바 (iOS 26)</li>
+          <li>[Plus+] 온실 산책</li>
+          <li>전환 코드로 기기 전환</li>
+          <li>첫 화면 · 설정 정리</li>
+        </ul>
+        <ul class="rel" lang="en">
+          <li>Liquid Glass tab bar (iOS 26)</li>
+          <li>[Plus+] Greenhouse Walk</li>
+          <li>Device transfer with a code</li>
+          <li>First screen and Settings tidied up</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <main class="h-main">
+
+    <!-- 3.2.0 -->
+    <section class="h-section" id="v320" style="border-top:0">
+      <div class="release">
+        <div class="ver">
+          <div class="v">3.2.0</div>
+          <div class="date">2026.12.25</div>
+          <span class="kind latest" lang="ko">최신</span><span class="kind latest" lang="en">LATEST</span>
+          <p lang="ko">함께 둘러보는 온실과, 기기를 바꿔도 이어지는 기록을 위한 업데이트예요. (iPhone · iPad)</p>
+          <p lang="en">An update for greenhouses you can browse together and records that follow you to a new device. (iPhone · iPad)</p>
+        </div>
+        <div>
+          <div class="entries">
+            <div class="entry"><span class="n">01</span><div>
+              <h3 lang="ko">Liquid Glass 탭 바<span class="pill os">iPhone</span></h3><h3 lang="en">Liquid Glass tab bar<span class="pill os">iPhone</span></h3>
+              <p lang="ko">예전 Flutter 시절의 하단 바를 걷어내고 iOS 기본 탭 바로 바꿨어요. iOS 26에서는 Liquid Glass가 적용되고, 화면을 아래로 스크롤하면 탭 바가 작게 줄어들어요. iOS 16~25에서는 일반 시스템 탭 바로 보여요.</p>
+              <p lang="en">The Flutter-era bottom bar is replaced with the standard iOS tab bar. On iOS 26 it's Liquid Glass and shrinks while you scroll down; on iOS 16–25 it's the regular system tab bar.</p></div></div>
+            <div class="entry"><span class="n">02</span><div>
+              <h3 lang="ko">온실 산책<span class="pill plus">Plus+</span></h3><h3 lang="en">Greenhouse Walk<span class="pill plus">Plus+</span></h3>
+              <p lang="ko">Plus+ 회원끼리 서로의 온실을 무작위로 방문해요. 개체마다 가장 최근 사진 1장이 타일로 보이고, 사진을 누르면 개체 이름이 나와요. 다른 회원의 온실은 보기만 할 수 있고, 사진 도용을 막고 출처를 확인할 수 있도록 보는 사람과 온실 주인의 활동명·코드가 워터마크로 표시돼요.</p>
+              <p lang="en">Plus+ members visit each other's greenhouses at random. Each plant shows its latest photo as a tile, and tapping it shows the name. Other greenhouses are view-only, and a watermark with the viewer's and owner's names and codes guards against photo theft and shows where a photo came from.</p>
+              <div class="before-after">
+                <div><b lang="ko">공개 설정</b><b lang="en">Visibility</b><span lang="ko">기본은 공개 · 설정에서 끄거나 개체별로 숨김 · 비공개면 나도 다른 온실을 볼 수 없어요</span><span lang="en">Public by default · turn it off or hide plants in Settings · while private, you can't view others either</span></div>
+                <div class="after"><b lang="ko">안전</b><b lang="en">Safety</b><span lang="ko">사진·온실 신고와 차단 · 여러 명이 신고하면 확인 전까지 자동으로 가려져요</span><span lang="en">Report and block photos or greenhouses · hidden automatically when several members report</span></div>
+              </div></div></div>
+            <div class="entry"><span class="n">03</span><div>
+              <h3 lang="ko">전환 코드로 기기 전환</h3><h3 lang="en">Device transfer with a code</h3>
+              <p lang="ko">설정 › 계정 및 데이터 › 기기 전환에서 1회용 전환 코드를 만들고 새 기기에 입력하면, 기록과 백업된 사진, Plus+ 혜택이 그대로 옮겨져요. 코드는 만든 뒤 10분 동안 한 번만 쓸 수 있고, 쓰거나 10분이 지나면 바로 폐기돼요. 코드를 입력하는 순간 기존 기기는 자동으로 처음 상태로 돌아가 두 기기에서 기록이 꼬이지 않아요.</p>
+              <p lang="en">Make a one-time code in Settings › Account &amp; Data › Device transfer and enter it on the new device: your records, backed-up photos and Plus+ move over as they are. A code works once, for 10 minutes, and is discarded once used or when time is up. The old device resets itself as soon as the code is used, so two devices never mix up your records.</p>
+              <div class="before-after">
+                <div><b lang="ko">이전</b><b lang="en">Before</b><span lang="ko">다른 플랫폼으로 옮기면 Plus+를 다시 구매</span><span lang="en">Moving to another platform meant buying Plus+ again</span></div>
+                <div class="after"><b lang="ko">3.2.0</b><b lang="en">3.2.0</b><span lang="ko">전환 코드로 Plus+까지 옮겨 추가 구매 부담이 줄어요 (Android는 지원 버전부터)</span><span lang="en">Plus+ moves with the code, no second purchase (Android from the version that supports it)</span></div>
+              </div></div></div>
+            <div class="entry"><span class="n">04</span><div>
+              <h3 lang="ko">첫 화면과 설정 정리</h3><h3 lang="en">First screen and Settings</h3>
+              <p lang="ko">첫 화면을 시작하기 · 기존 UUID로 복원, Plus+ 사용자 전용(구입 · 복원), 이기종 전환 코드로 마이그레이션 순서로 정리하고 첫 화면에서 바로 Plus+를 구입할 수 있게 했어요. 설정 아이콘은 섹션마다 다른 색으로 바꿨고, 다이나믹 아일랜드 사진은 앱 안의 스위치 대신 iPhone 설정 › Haworthia › 실시간 현황에서 켜고 꺼요. 설정 › 법적 고지에 개인정보 처리방침도 추가했어요.</p>
+              <p lang="en">The first screen is now Start · Restore with UUID, a Plus+ group (buy · restore) and Migrate with a transfer code, and you can buy Plus+ right there. Settings icons are colored by section, the Dynamic Island photo is turned on or off in iPhone Settings › Haworthia › Live Activities instead of an in-app switch, and the Privacy Policy is now under Settings › Legal.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.1.0 -->
+    <section class="h-section" id="v310">
+      <div class="release">
+        <div class="ver">
+          <div class="v">3.1.0</div>
+          <div class="date">2026.12.24</div>
+          <span class="kind" lang="ko">개선</span><span class="kind" lang="en">IMPROVEMENT</span>
+          <p lang="ko">날씨 데이터와 자구 등록 흐름을 새로 다듬은 개선 업데이트예요.</p>
+          <p lang="en">An improvement update to the weather data and the offset workflow.</p>
+        </div>
+        <div>
+          <div class="entries">
+            <div class="entry"><span class="n">01</span><div>
+              <h3 lang="ko">날씨를 Apple 날씨로</h3><h3 lang="en">Weather from Apple Weather</h3>
+              <p lang="ko">현재 위치의 날씨와 7일 예보를 Apple 날씨에서 받아 와요. 비 예보처럼 빠르게 바뀌는 날씨도 더 정확하게 잡고, Apple 날씨에 문제가 있을 때만 기존 Open-Meteo로 대신 받아 옵니다.</p>
+              <p lang="en">Current conditions and the 7-day forecast now come from Apple Weather, catching fast-changing weather like incoming rain more accurately. Open-Meteo steps in only when Apple Weather is unavailable.</p>
+              <div class="before-after">
+                <div><b lang="ko">이전</b><b lang="en">Before</b><span lang="ko">Open-Meteo · 1시간마다 갱신</span><span lang="en">Open-Meteo · hourly</span></div>
+                <div class="after"><b lang="ko">3.1.0</b><b lang="en">3.1.0</b><span lang="ko">Apple 날씨 · 30분마다, 새로고침하면 바로</span><span lang="en">Apple Weather · every 30 min, instant on refresh</span></div>
+              </div></div></div>
+            <div class="entry"><span class="n">02</span><div>
+              <h3 lang="ko">등록하면서 자구까지 한 번에</h3><h3 lang="en">Add offsets while you register</h3>
+              <p lang="ko">식물을 등록하거나 수정하는 화면에서 바로 자구를 추가할 수 있어요. 등록 중에 추가한 자구는 저장을 한 번 누르면 모주와 함께 등록되고, 저장하지 않고 나가면 아무것도 남지 않아요.</p>
+              <p lang="en">Add offsets right from the register or edit screen. Offsets added while registering are saved together with their parent in one tap, and nothing is kept if you leave without saving.</p>
+              <div class="before-after">
+                <div><b lang="ko">이전</b><b lang="en">Before</b><span lang="ko">자구를 등록하면서 모주를 골라 저장</span><span lang="en">Register the offset, then pick its parent</span></div>
+                <div class="after"><b lang="ko">3.1.0</b><b lang="en">3.1.0</b><span lang="ko">모주를 등록·수정하면서 자구를 추가해 저장</span><span lang="en">Add offsets while registering or editing the parent</span></div>
+              </div></div></div>
+            <div class="entry"><span class="n">03</span><div>
+              <h3 lang="ko">모주 정보를 이어받는 자구</h3><h3 lang="en">Offsets inherit from the parent</h3>
+              <p lang="ko">모주를 고르면 종명과 식별번호가 자동으로 채워져요. 자구는 모주 상세 화면에 모아 보여 주고, 식물 목록과 물주기 목록, 물주기·사진 알림에는 따로 나오지 않아요.</p>
+              <p lang="en">Picking a parent fills in the species and ID tag. Offsets are shown on their parent's page and stay out of the plant list, the watering list and watering or photo reminders.</p></div></div>
+            <div class="entry"><span class="n">04</span><div>
+              <h3 lang="ko">계절별 물주기 권장 주기 조정</h3><h3 lang="en">Seasonal watering guide adjusted</h3>
+              <p lang="ko">하월시아가 쉬어 가는 한여름은 더 길게, 겨울은 조금 짧게 바꿨어요. 개체별·사용자 지정 주기가 있으면 그 값이 먼저 적용돼요.</p>
+              <p lang="en">Longer in midsummer, when Haworthia rests, and a little shorter in winter. Per-plant and custom intervals still take priority.</p></div></div>
+          </div>
+          <div class="seasons" aria-label="계절별 권장 물주기 주기">
+            <div class="cap" lang="ko">3.1.0 계절별 권장 주기</div>
+            <div class="cap" lang="en">Seasonal guide in 3.1.0</div>
+            <div class="srow"><b lang="ko">봄</b><b lang="en">Spring</b><span class="bar"><i class="base" style="width:35%"></i><i class="rng" style="left:17.5%;width:17.5%"></i></span><span class="d" lang="ko">7~14일</span><span class="d" lang="en">7–14 d</span></div>
+            <div class="srow"><b lang="ko">여름</b><b lang="en">Summer</b><span class="bar"><i class="base" style="width:100%"></i><i class="more" style="left:75%;width:25%"></i></span><span class="d" lang="ko">30일 이상</span><span class="d" lang="en">30+ d</span></div>
+            <div class="srow"><b lang="ko">가을</b><b lang="en">Autumn</b><span class="bar"><i class="base" style="width:35%"></i><i class="rng" style="left:17.5%;width:17.5%"></i></span><span class="d" lang="ko">7~14일</span><span class="d" lang="en">7–14 d</span></div>
+            <div class="srow"><b lang="ko">겨울</b><b lang="en">Winter</b><span class="bar"><i class="base" style="width:90%"></i><i class="more" style="left:52.5%;width:37.5%"></i></span><span class="d" lang="ko">21~30일+</span><span class="d" lang="en">21–30+ d</span></div>
+            <div class="axis"><span></span><span><span>0</span><span>10</span><span>20</span><span>30</span><span lang="ko">40일</span><span lang="en">40 d</span></span><span></span></div>
+          </div>
+          <div class="entries" style="margin-top:8px">
+            <div class="entry"><span class="n">05</span><div>
+              <h3 lang="ko">표기 정리</h3><h3 lang="en">Wording and credits</h3>
+              <p lang="ko">자구의 부모 개체를 하월시아에서 쓰는 용어인 '모주'로 통일했어요. 날씨 화면의 출처 표시와 글자 크기, 저작권·오픈소스 라이선스 문서도 다듬었어요.</p>
+              <p lang="en">The parent of an offset is now consistently called '모주', the term Haworthia growers use. Weather attribution, text sizes and the copyright and open-source license pages were tidied up.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.0.1 -->
+    <section class="h-section" id="v301">
+      <div class="release">
+        <div class="ver">
+          <div class="v">3.0.1</div>
+          <div class="date">2026.12.23</div>
+          <span class="kind" lang="ko">안정화</span><span class="kind" lang="en">STABILITY</span>
+        </div>
+        <div class="entries">
+          <div class="entry"><span class="n">01</span><div>
+            <h3 lang="ko">안정성 개선</h3><h3 lang="en">Stability improvements</h3>
+            <p lang="ko">3.0.0의 Plus+ 구매·복원과 잠금 화면 표시를 더 안정적으로 다듬고, App Store 스크린샷을 새로 바꿨어요.</p>
+            <p lang="en">Plus+ purchase and restore and the Lock Screen display from 3.0.0 are steadier, and the App Store screenshots are new.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.0.0 -->
+    <section class="h-section" id="v300">
+      <div class="release">
+        <div class="ver">
+          <div class="v">3.0.0</div>
+          <div class="date" lang="ko">메이저 업데이트</div><div class="date" lang="en">Major update</div>
+          <span class="kind plus">PLUS+</span>
+          <p lang="ko">기록을 더 안전하게 지키고, 기기를 바꿔도 그대로 이어 쓰게 만든 업데이트예요.</p>
+          <p lang="en">Keeps your records safer and carries them over to a new device as they are.</p>
+        </div>
+        <div>
+          <div class="entries">
+            <div class="entry"><span class="n">01</span><div>
+              <h3 lang="ko">Haworthia Plus+ 출시<span class="pill plus">Plus+</span></h3><h3 lang="en">Introducing Haworthia Plus+<span class="pill plus">Plus+</span></h3>
+              <p lang="ko">한 번 구매로 계속 쓰는 Plus+가 생겼어요. 가입도 로그인도 없이, 구매한 스토어 계정(Apple ID · Google 계정)이 곧 내 계정이에요.</p>
+              <p lang="en">A one-time purchase with no sign-up and no sign-in: the store account you buy it with (Apple ID or Google account) is your account.</p></div></div>
+            <div class="entry"><span class="n">02</span><div>
+              <h3 lang="ko">사진까지 전체 백업<span class="pill plus">Plus+</span></h3><h3 lang="en">Full backup, photos included<span class="pill plus">Plus+</span></h3>
+              <p lang="ko">성장 사진도 서버에 안전하게 보관해요. 복원할 사진이 많아도 다른 앱을 쓰는 동안 백그라운드에서 계속 받아 와요.</p>
+              <p lang="en">Growth photos are stored safely on the server, and large restores keep downloading in the background while you use other apps.</p></div></div>
+            <div class="entry"><span class="n">03</span><div>
+              <h3 lang="ko">구입 복원 한 번으로 새 기기 복원<span class="pill plus">Plus+</span></h3><h3 lang="en">One tap to restore on a new device<span class="pill plus">Plus+</span></h3>
+              <p lang="ko">새 기기에서 구매한 스토어 계정으로 '구입 복원'을 누르면 Plus+ 혜택이 바로 적용되고, 기록과 사진이 그대로 돌아와요.</p>
+              <p lang="en">On a new device, tap Restore Purchases with the store account you bought it with: Plus+ turns on and your records and photos come back.</p></div></div>
+            <div class="entry"><span class="n">04</span><div>
+              <h3 lang="ko">잠금 화면 · 다이나믹 아일랜드 사진<span class="pill os">iPhone</span></h3><h3 lang="en">Lock Screen &amp; Dynamic Island photo<span class="pill os">iPhone</span></h3>
+              <p lang="ko">상단 고정한 식물 중 하나가 앱을 열 때마다 바뀌어 잠금 화면과 다이나믹 아일랜드에 8시간 동안 떠요. 모든 사용자가 쓸 수 있고, Plus+ 회원은 골드로 표시돼요.</p>
+              <p lang="en">Each time you open the app, one of your pinned plants appears on the Lock Screen and in the Dynamic Island for 8 hours. Free for everyone, in gold for Plus+ members.</p></div></div>
+            <div class="entry"><span class="n">05</span><div>
+              <h3 lang="ko">실생 기록과 식물 정보도 백업</h3><h3 lang="en">Seedling records and more in your backup</h3>
+              <p lang="ko">실생 기록과 진행 단계, 자구 연결, 상단 고정, 초록별 기록까지 백업과 복원에 포함돼요.</p>
+              <p lang="en">Seedling records and their stages, offset links, pinned plants and departed plants are part of backup and restore.</p></div></div>
+            <div class="entry"><span class="n">06</span><div>
+              <h3 lang="ko">더 다듬어진 사용감</h3><h3 lang="en">Polish and fixes</h3>
+              <p lang="ko">테마 설정(자동 · 라이트 · 다크)이 앱을 다시 열어도 유지되고, 백업 누락을 스스로 찾아 다시 올리는 등 안정성을 높였어요.</p>
+              <p lang="en">Your theme choice (automatic, light or dark) sticks between launches, and backups find and re-upload anything that was missed.</p></div></div>
+          </div>
+          <div class="plus-card"><div class="in">
+            <img src="assets/icon-plus.png" alt="Haworthia Plus+ 아이콘" width="104" height="104">
+            <div>
+              <h3 lang="ko">Haworthia Plus+ — 한 번 구매로 평생</h3><h3 lang="en">Haworthia Plus+ — buy once, keep for good</h3>
+              <ul lang="ko">
+                <li>사진까지 전체 백업</li>
+                <li>구매한 스토어 계정으로 구입 복원하면 새 기기에 즉시 복원</li>
+                <li>골드 테두리 앱 아이콘</li>
+                <li>잠금 화면 · 다이나믹 아일랜드 골드 표시 (iPhone)</li>
+              </ul>
+              <ul lang="en">
+                <li>Full backup including photos</li>
+                <li>Instant restore on a new device with Restore Purchases</li>
+                <li>Gold-rim app icon</li>
+                <li>Gold Lock Screen and Dynamic Island style (iPhone)</li>
+              </ul>
+              <div class="price-note" lang="ko">ONE-TIME PURCHASE · 구독 아님</div>
+              <div class="price-note" lang="en">ONE-TIME PURCHASE · NOT A SUBSCRIPTION</div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="h-section">
+      <div class="get">
+        <svg class="rosette" viewBox="-300 -300 600 600" aria-hidden="true">
+      <defs>
+        <g id="leaf">
+          <path fill="#bfe8a0" fill-opacity=".06" stroke="#a9bf3f" stroke-width="1.1" vector-effect="non-scaling-stroke" d="M0 0 C 30 -40, 34 -120, 0 -200 C -34 -120, -30 -40, 0 0 Z"/>
+          <path fill="#e9ffd6" fill-opacity=".2" stroke="#d7ec9c" stroke-width=".8" vector-effect="non-scaling-stroke" d="M0 -150 C 12 -165, 10 -182, 0 -196 C -10 -182, -12 -165, 0 -150 Z"/>
+          <path fill="none" stroke="#a9bf3f" stroke-opacity=".55" stroke-width=".7" vector-effect="non-scaling-stroke" d="M0 -20 L0 -150 M0 -60 L14 -86 M0 -60 L-14 -86 M0 -100 L11 -122 M0 -100 L-11 -122"/>
+        </g>
+      </defs>
+      <g class="spin">
+        <use href="#leaf" class="r1" transform="rotate(0.0) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(27.7) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(55.4) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(83.1) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(110.8) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(138.5) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(166.2) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(193.8) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(221.5) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(249.2) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(276.9) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(304.6) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r1" transform="rotate(332.3) scale(1.25 1.35)"/>
+        <use href="#leaf" class="r2" transform="rotate(16.0) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(48.7) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(81.5) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(114.2) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(146.9) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(179.6) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(212.4) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(245.1) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(277.8) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(310.5) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r2" transform="rotate(343.3) scale(1.10 1.05)"/>
+        <use href="#leaf" class="r3" transform="rotate(8.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(53.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(98.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(143.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(188.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(233.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(278.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r3" transform="rotate(323.0) scale(0.95 0.72)"/>
+        <use href="#leaf" class="r4" transform="rotate(30.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(102.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(174.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(246.0) scale(0.80 0.42)"/>
+        <use href="#leaf" class="r4" transform="rotate(318.0) scale(0.80 0.42)"/>
+      </g>
+    </svg>
+        <div style="position:relative;z-index:1">
+          <h2 lang="ko">3.2.0으로 업데이트하세요</h2><h2 lang="en">Update to 3.2.0</h2>
+          <p lang="ko">기록은 그대로, 온실 산책과 기기 전환은 새롭게.</p>
+          <p lang="en">Your records stay as they are, now with Greenhouse Walk and device transfer.</p>
+        </div>
+        <div class="stores">
+          <a class="store" href="ios.html">
+            <div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.38 1.95-3.53 2.04-3.59-1.11-1.62-2.84-1.85-3.46-1.87-1.47-.15-2.88.87-3.62.87-.75 0-1.9-.85-3.12-.83-1.6.02-3.08.93-3.9 2.37-1.67 2.89-.43 7.16 1.19 9.5.79 1.15 1.73 2.43 2.97 2.39 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.75 1.28-.02 2.09-1.17 2.87-2.32.91-1.33 1.28-2.62 1.3-2.69-.03-.01-2.49-.96-2.45-3.81zM14.01 5.6c.65-.8 1.1-1.9.98-3-.95.04-2.1.64-2.78 1.43-.61.7-1.15 1.83-1 2.91 1.06.08 2.14-.54 2.8-1.34z"/></svg></div>
+            <div><b>App Store</b><span lang="ko">iPhone · iPad · iOS 16 이상</span><span lang="en">iPhone · iPad · iOS 16 or later</span></div>
+          </a>
+          <a class="store" href="android.html">
+            <div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.1 14 12 4.2 21.9c-.3-.2-.5-.6-.5-1V3.1c0-.4.2-.8.5-1zm10.6 10.7 2.5 2.5-10.9 6.2 8.4-8.7zm3.6-3.6 2.8 1.6c.8.5.8 1.6 0 2.1l-2.8 1.6-2.7-2.7 2.7-2.6zM6.4 2.5l10.9 6.2-2.5 2.5-8.4-8.7z"/></svg></div>
+            <div><b>Google Play</b><span lang="ko">Android 휴대폰 · 태블릿</span><span lang="en">Android phones · tablets</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <span>© 2026 JAE HYEOK SEO</span>
+      <a href="index.html"><span lang="ko">소개</span><span lang="en">Home</span></a>
+      <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보 처리방침</span><span lang="en">Privacy Policy</span></a>
+      <a href="https://www.instagram.com/haworthia_root/">Instagram @haworthia_root</a>
+    </div>
+  </footer>
+</body>
+</html>
