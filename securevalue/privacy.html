@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secure Value 개인정보 처리방침</title>
+  <meta name="title-ko" content="Secure Value 개인정보 처리방침">
+  <meta name="title-en" content="Secure Value Privacy Policy">
+  <meta name="description" content="Secure Value 개인정보 처리방침. Secure Value Privacy Policy.">
+  <meta name="theme-color" content="#ebeff7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101728" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Secure Value 개인정보 처리방침">
+  <meta property="og:description" content="Secure Value 개인정보 처리방침. Secure Value Privacy Policy.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/lang.js"></script>
+  <script src="assets/store.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html"><picture><source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icon.png" alt="" width="256" height="256"></picture><span>Secure Value</span></a>
+      <nav class="nav">
+        <a href="index.html"><span lang="ko">소개</span><span lang="en">Home</span></a>
+        <a href="marketing.html"><span lang="ko">한눈에 보기</span><span lang="en">At a glance</span></a>
+        <a href="download.html"><span lang="ko">다운로드</span><span lang="en">Download</span></a>
+        <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
+        <a href="privacy.html" aria-current="page"><span lang="ko">개인정보</span><span lang="en">Privacy</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <article lang="ko">
+      <h1>개인정보 처리방침</h1>
+      <p class="muted">시행일: 2026년 9월 7일 · 최종 수정일: 2026년 12월 29일</p>
+      <div class="panel"><p><b>요약</b>: 개발자는 이용자가 입력한 정보를 수집하지 않으며 볼 수도 없습니다. 정보는 이용자의 기기 또는 이용자가 직접 지정한 MySQL 서버에만 저장됩니다. 광고와 분석 도구는 없습니다.</p></div>
+      <p>서재혁(이하 "개발자")은 iOS 앱 Secure Value(이하 "앱")가 정보를 어떻게 처리하는지 아래와 같이 안내합니다.</p>
+
+      <h2>1. 앱이 다루는 정보</h2>
+      <p>모두 이용자가 직접 입력하거나 설정한 정보이며, 개발자에게 전송되지 않습니다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>정보</th><th>목적</th><th>저장 위치</th></tr></thead>
+        <tbody>
+          <tr><td>계정, Wi-Fi, 카드, 메모, 기타 항목과 태그, 생성·수정 일시</td><td>정보 보관과 조회</td><td>이용자가 고른 곳: 기기 또는 이용자의 MySQL 서버</td></tr>
+          <tr><td>MySQL 접속 정보 (호스트, 포트, 사용자명, 비밀번호, 데이터베이스명)</td><td>이용자의 서버에 연결</td><td>프로필 저장을 켠 경우 기기 Keychain</td></tr>
+          <tr><td>암호화 키</td><td>민감 정보 암호화</td><td>기기 Keychain</td></tr>
+          <tr><td>지정한 Wi-Fi 이름(SSID)</td><td>Wi-Fi 자동 전환</td><td>기기의 앱 설정</td></tr>
+          <tr><td>화면 모드, 잠금 등 앱 설정</td><td>설정 유지</td><td>기기의 앱 설정</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>2. 저장 방식</h2>
+      <h3>내부(기기) 저장소</h3>
+      <ul><li>항목은 기기 안에만 저장되고 외부로 전송되지 않습니다.</li><li>저장 파일에는 iOS 데이터 보호가 적용되며, iCloud 백업에서 제외됩니다.</li></ul>
+      <h3>외부(MySQL 서버) 저장소</h3>
+      <ul><li>항목은 이용자가 직접 준비하고 운영하는 서버로 전송되어 저장됩니다. 개발자는 이 서버를 운영하지 않으며 접근할 수 없습니다.</li><li>서버 연결에는 현재 TLS 암호화를 사용하지 않습니다. 사설망이나 VPN을 통한 연결을 권장합니다.</li></ul>
+
+      <h2>3. 기기 기능과 권한</h2>
+      <ul>
+        <li><b>Face ID, Touch ID, 기기 암호</b>: 앱 잠금을 켠 경우에만 사용합니다. 인증은 iOS가 처리하며 앱은 결과만 받습니다.</li>
+        <li><b>위치 권한</b>: Wi-Fi 자동 전환을 쓸 때만 요청합니다. iOS가 Wi-Fi 이름 확인에 이 권한을 요구하기 때문이며, 위치 자체는 조회하거나 저장하지 않습니다. Wi-Fi 이름은 외부로 전송하지 않습니다.</li>
+        <li><b>클립보드</b>: 이용자가 복사 버튼을 누르면 해당 값을 iOS 클립보드에 넣습니다. 이후 처리는 iOS와 붙여 넣은 앱을 따릅니다.</li>
+      </ul>
+
+      <h2>4. 제3자 제공, 광고와 분석</h2>
+      <p>개발자는 개인정보를 제3자에게 제공, 판매, 공유하지 않습니다. 앱에는 광고, 분석, 크래시 수집 SDK가 없습니다.</p>
+
+      <h2>5. 정보 보호</h2>
+      <ul>
+        <li>이용자가 설정에서 암호화 저장을 켜면 이후 저장하는 비밀번호, 카드 번호, CVV를 AES-256-GCM으로 암호화합니다. 이 설정은 처음에 꺼져 있으며, 꺼진 동안 저장한 값은 앱에서 별도로 암호화하지 않습니다.</li>
+        <li>제목, 사용자명, 메모, 태그 등 나머지 항목은 이 암호화 대상에 포함되지 않습니다.</li>
+        <li>암호화 키와 접속 정보는 다른 기기로 옮겨지지 않는 방식으로 Keychain에 보관합니다.</li>
+      </ul>
+
+      <h2>6. 보유와 삭제</h2>
+      <ul>
+        <li>개별 항목은 앱에서 언제든지 삭제할 수 있습니다.</li>
+        <li>내부 저장소의 데이터는 앱을 삭제하면 함께 삭제됩니다.</li>
+        <li>외부 저장소의 데이터는 앱을 삭제해도 이용자의 서버에 남으며, 이용자가 직접 관리합니다.</li>
+        <li>접속 정보는 연결 화면의 <b>이 프로필 삭제</b>로 지웁니다. iOS 특성상 Keychain 정보는 앱을 삭제해도 기기에 남을 수 있으므로, 앱을 지우기 전에 프로필을 먼저 삭제해 주세요.</li>
+      </ul>
+
+      <h2>7. 이용자의 권리</h2>
+      <p>개발자는 이용자의 정보를 보유하지 않으므로, 열람, 정정, 삭제는 이용자가 앱이나 본인의 서버에서 직접 할 수 있습니다. 문의 이메일로 받은 정보는 답변에만 사용하며, 요청하시면 삭제합니다.</p>
+
+      <h2>8. 아동의 개인정보</h2>
+      <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.</p>
+
+      <h2>9. 방침의 변경</h2>
+      <p>법령이나 앱 기능이 바뀌면 방침을 수정할 수 있으며, 변경 내용은 이 페이지에 알립니다.</p>
+
+      <h2>10. 문의</h2>
+      <div class="panel"><p>개발자: 서재혁 (Seo Jae Hyeok)<br>이메일: <a href="mailto:jkoyt45@naver.com">jkoyt45@naver.com</a></p></div>
+    </article>
+
+    <article lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Effective: September 7, 2026 · Last updated: December 29, 2026</p>
+      <div class="panel"><p><b>Summary</b>: The developer does not collect what you enter and cannot see it. Your information is stored only on your device or on a MySQL server you specify. There are no ads or analytics.</p></div>
+      <p>This policy explains how the iOS app Secure Value (the "App"), provided by Jaehyeok Seo (the "developer"), handles information.</p>
+
+      <h2>1. Information the App handles</h2>
+      <p>You enter or set all of it yourself. None of it is sent to the developer.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Information</th><th>Purpose</th><th>Where it is stored</th></tr></thead>
+        <tbody>
+          <tr><td>Login, Wi-Fi, card, note and other items, tags, created and updated times</td><td>Keeping and viewing your information</td><td>Where you choose: your device or your MySQL server</td></tr>
+          <tr><td>MySQL connection details (host, port, username, password, database name)</td><td>Connecting to your server</td><td>Device Keychain, if you choose to save the profile</td></tr>
+          <tr><td>Encryption key</td><td>Encrypting sensitive values</td><td>Device Keychain</td></tr>
+          <tr><td>Registered Wi-Fi name (SSID)</td><td>Wi-Fi auto-switching</td><td>App settings on the device</td></tr>
+          <tr><td>Theme, lock and other settings</td><td>Remembering your settings</td><td>App settings on the device</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>2. Storage</h2>
+      <h3>Internal (device) storage</h3>
+      <ul><li>Items stay on the device and are not transmitted.</li><li>The file is covered by iOS Data Protection and excluded from iCloud backup.</li></ul>
+      <h3>External (MySQL server) storage</h3>
+      <ul><li>Items are sent to and stored on a server you set up and run. The developer does not operate it and has no access to it.</li><li>Connections currently do not use TLS encryption. We recommend connecting over a private network or VPN.</li></ul>
+
+      <h2>3. Device features and permissions</h2>
+      <ul>
+        <li><b>Face ID, Touch ID and device passcode</b>: used only if you turn on the app lock. iOS handles authentication and the App receives only the result.</li>
+        <li><b>Location permission</b>: requested only for Wi-Fi auto-switching, because iOS requires it to read the Wi-Fi name. The App does not look up or store your location, and does not transmit the Wi-Fi name.</li>
+        <li><b>Clipboard</b>: when you tap Copy, the value is placed on the iOS clipboard. What happens next depends on iOS and the app you paste into.</li>
+      </ul>
+
+      <h2>4. Third parties, ads and analytics</h2>
+      <p>The developer does not provide, sell or share personal information with third parties. The App contains no advertising, analytics or crash-reporting SDKs.</p>
+
+      <h2>5. Security</h2>
+      <ul>
+        <li>If you turn on encrypted storage in Settings, passwords, card numbers and CVVs saved from then on are encrypted with AES-256-GCM. It is off by default, and the App does not separately encrypt values saved while it is off.</li>
+        <li>Titles, usernames, notes, tags and other fields are not covered by this encryption.</li>
+        <li>The encryption key and connection details are kept in the Keychain in a form that is not transferred to other devices.</li>
+      </ul>
+
+      <h2>6. Retention and deletion</h2>
+      <ul>
+        <li>You can delete individual items in the App at any time.</li>
+        <li>Data in internal storage is deleted with the App.</li>
+        <li>Data in external storage remains on your server after the App is deleted, and is managed by you.</li>
+        <li>Remove connection details with <b>이 프로필 삭제</b> (Delete this profile) on the connection screen. On iOS, Keychain data can remain on the device after an app is deleted, so delete your profiles before removing the App.</li>
+      </ul>
+
+      <h2>7. Your rights</h2>
+      <p>Because the developer does not hold your information, you can view, correct or delete it directly in the App or on your server. Information you send by email is used only to reply, and is deleted on request.</p>
+
+      <h2>8. Children</h2>
+      <p>The App is not directed to children under 14 and does not knowingly collect their personal information.</p>
+
+      <h2>9. Changes</h2>
+      <p>This policy may change with the law or the App’s features. Changes will be posted on this page.</p>
+
+      <h2>10. Contact</h2>
+      <div class="panel"><p>Developer: Jaehyeok Seo<br>Email: <a href="mailto:jkoyt45@naver.com">jkoyt45@naver.com</a></p></div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <span>© 2026 JAE HYEOK SEO</span>
+      <a href="../"><span lang="ko">다른 앱</span><span lang="en">Other apps</span></a>
+      <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보 처리방침</span><span lang="en">Privacy Policy</span></a>
+    </div>
+  </footer>
+</body>
+</html>

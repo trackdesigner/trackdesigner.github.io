@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secure Value: 외우지 말고, 넣어 두세요</title>
+  <meta name="title-ko" content="Secure Value: 외우지 말고, 넣어 두세요">
+  <meta name="title-en" content="Secure Value: Stop memorizing it">
+  <meta name="description" content="계정, Wi-Fi, 카드, 메모를 내 기기나 내 MySQL 서버에 보관하는 개인용 정보 관리 앱. A personal vault for logins, Wi-Fi, cards and notes.">
+  <meta name="theme-color" content="#ebeff7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101728" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Secure Value: 외우지 말고, 넣어 두세요">
+  <meta property="og:description" content="계정, Wi-Fi, 카드, 메모를 내 기기나 내 MySQL 서버에 보관하는 개인용 정보 관리 앱. A personal vault for logins, Wi-Fi, cards and notes.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/lang.js"></script>
+  <script src="assets/store.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html"><picture><source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icon.png" alt="" width="256" height="256"></picture><span>Secure Value</span></a>
+      <nav class="nav">
+        <a href="index.html" aria-current="page"><span lang="ko">소개</span><span lang="en">Home</span></a>
+        <a href="marketing.html"><span lang="ko">한눈에 보기</span><span lang="en">At a glance</span></a>
+        <a href="download.html"><span lang="ko">다운로드</span><span lang="en">Download</span></a>
+        <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
+        <a href="privacy.html"><span lang="ko">개인정보</span><span lang="en">Privacy</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1 lang="ko">외우지 말고,<br>넣어 두세요</h1><h1 lang="en">Stop<br>memorizing it</h1>
+        <p class="lead" lang="ko">계정, Wi-Fi, 카드, 메모를 한곳에 보관하는 개인용 정보 관리 앱입니다. 저장할 곳은 내 iPhone과 내 MySQL 서버 중에서 직접 고릅니다.</p><p class="lead" lang="en">Keep logins, Wi-Fi, cards and notes in one personal vault. You choose where it lives: on your iPhone or on your own MySQL server.</p>
+        <div class="btns"><a class="btn" data-store href="download.html"><span class="if-live"><span lang="ko">App Store에서 받기</span><span lang="en">Get it on the App Store</span></span><span class="if-soon"><span lang="ko">출시 준비 중</span><span lang="en">Coming soon</span></span></a><a class="btn quiet" href="#storage"><span lang="ko">저장 방식 보기</span><span lang="en">See where data is stored</span></a></div>
+        <p class="req"><span lang="ko">iPhone, iPad · iOS 17 이상</span><span lang="en">iPhone and iPad · iOS 17 or later · Korean interface</span></p>
+      </div>
+      <div class="lockpad">
+        <div class="lock-screen" aria-live="polite"><div class="t"></div><div class="s"></div><div class="v"></div></div>
+        <div class="pad">
+          <button type="button" data-k="0" aria-pressed="true"><span lang="ko">계정</span><span lang="en">Login</span></button><span class="edge" aria-hidden="true"></span><button type="button" data-k="1" aria-pressed="false"><span lang="ko">Wi-Fi</span><span lang="en">Wi-Fi</span></button>
+          <span class="edge" aria-hidden="true"></span><button type="button" class="mid" id="reveal" aria-pressed="false"><span class="show"><span lang="ko">보기</span><span lang="en">Show</span></span><span class="hide" hidden><span lang="ko">가리기</span><span lang="en">Hide</span></span></button><span class="edge" aria-hidden="true"></span>
+          <button type="button" data-k="2" aria-pressed="false"><span lang="ko">카드</span><span lang="en">Card</span></button><button type="button" data-k="4" class="edge" aria-pressed="false"><span lang="ko">기타</span><span lang="en">Other</span></button><button type="button" data-k="3" aria-pressed="false"><span lang="ko">메모</span><span lang="en">Note</span></button>
+        </div>
+        <p class="pad-hint"><span lang="ko">키를 눌러 보세요. 모두 예시 데이터입니다.</span><span lang="en">Try the keys. All sample data.</span></p>
+      </div>
+    </div>
+
+    <section class="band card-bg">
+      <div class="wrap sorted">
+        <img class="shot" src="assets/shot-list.jpg" alt="분류 칩과 항목 목록이 보이는 Secure Value 메인 화면" width="603" height="1311" loading="lazy">
+        <div>
+          <h2 lang="ko">종류마다 필요한 칸만</h2><h2 lang="en">Only the fields each kind needs</h2>
+          <p class="sub" lang="ko">분류를 고르면 입력 칸이 그에 맞게 바뀝니다. 메모와 태그는 어느 분류에나 붙일 수 있고, 제목·사용자명·메모 내용으로 검색합니다.</p><p class="sub" lang="en">Pick a category and the form changes to match. Notes and tags work with every category, and search covers titles, usernames and notes.</p>
+          <dl class="kinds">
+          <div><dt><span lang="ko">계정</span><span lang="en">Login</span></dt><dd><span lang="ko">사용자명, 비밀번호</span><span lang="en">Username and password</span></dd></div>
+          <div><dt><span lang="ko">Wi-Fi</span><span lang="en">Wi-Fi</span></dt><dd><span lang="ko">네트워크 이름(SSID), 비밀번호, 보안 타입</span><span lang="en">Network name (SSID), password, security type</span></dd></div>
+          <div><dt><span lang="ko">카드</span><span lang="en">Card</span></dt><dd><span lang="ko">카드 종류, 번호, 소유자, 만료일, CVV</span><span lang="en">Card type, number, holder, expiry, CVV</span></dd></div>
+          <div><dt><span lang="ko">메모</span><span lang="en">Note</span></dt><dd><span lang="ko">형식 없이 적어 두는 글</span><span lang="en">Free-form text</span></dd></div>
+          <div><dt><span lang="ko">기타</span><span lang="en">Other</span></dt><dd><span lang="ko">어디에도 안 맞는 사용자명과 비밀번호</span><span lang="en">Usernames and passwords that fit nowhere else</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="storage">
+      <div class="wrap">
+        <h2 lang="ko">어디에 둘지는 내가 정합니다</h2><h2 lang="en">You decide where it lives</h2>
+        <p class="sub" lang="ko">개발자가 운영하는 서버는 없습니다. 회원가입도 없습니다.</p><p class="sub" lang="en">There is no developer-run server and no sign-up.</p>
+        <div class="places">
+          <div class="place in">
+            <h3 lang="ko">내부: 이 기기</h3><h3 lang="en">Internal: this device</h3>
+            <p lang="ko">설정할 것 없이 바로 시작합니다.</p><p lang="en">Start right away with nothing to set up.</p>
+            <ul lang="ko"><li>데이터가 기기 밖으로 나가지 않습니다</li><li>다른 기기와 동기화되지 않습니다</li><li>iCloud 백업에서 제외되며, 앱을 지우면 함께 삭제됩니다</li></ul>
+            <ul lang="en"><li>Your data never leaves the device</li><li>No sync with other devices</li><li>Excluded from iCloud backup and deleted with the app</li></ul>
+            <div class="peek"><img class="" src="assets/shot-local.jpg" alt="내부 저장소를 선택하는 화면" width="603" height="1311" loading="lazy"></div>
+          </div>
+          <div class="place out">
+            <h3 lang="ko">외부: 내 MySQL 서버</h3><h3 lang="en">External: your MySQL server</h3>
+            <p lang="ko">이미 운영 중인 서버가 있다면 연결해서 씁니다.</p><p lang="en">Connect the server you already run.</p>
+            <ul lang="ko"><li>사설망용과 공인망용 프로필을 따로 저장합니다</li><li>백업과 보관은 내 서버 정책대로 관리합니다</li><li>서버 연결에 TLS를 쓰지 않으므로 사설망이나 VPN을 권장합니다</li></ul>
+            <ul lang="en"><li>Save separate profiles for private and public access</li><li>Backups and retention follow your own server policy</li><li>Connections don't use TLS, so a private network or VPN is recommended</li></ul>
+            <div class="peek"><img class="" src="assets/shot-remote.jpg" alt="MySQL 서버 접속 정보를 입력하는 화면" width="603" height="1311" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <h2 lang="ko">집에 오면 집 서버로</h2><h2 lang="en">Home Wi-Fi, home server</h2>
+        <p class="sub" lang="ko">외부 저장소를 쓴다면 집이나 사무실 Wi-Fi 하나를 지정해 두세요. 앱을 열 때 연결된 Wi-Fi를 보고 접속할 서버를 정합니다.</p><p class="sub" lang="en">Using your own server? Register one home or office Wi-Fi. When the app opens, it checks the current network and picks the server.</p>
+        <div class="routes">
+          <div class="route on"><div><b><span lang="ko">지정한 Wi-Fi</span><span lang="en">Registered Wi-Fi</span></b><small><span lang="ko">집, 사무실</span><span lang="en">Home or office</span></small></div><i></i><div><b><span lang="ko">MySQL내부만 사용</span><span lang="en">Private profile only</span></b><small><span lang="ko">가까운 서버로 바로 접속</span><span lang="en">Straight to the nearby server</span></small></div></div>
+          <div class="route"><div><b><span lang="ko">그 밖의 네트워크</span><span lang="en">Any other network</span></b><small><span lang="ko">셀룰러, 다른 Wi-Fi</span><span lang="en">Cellular or other Wi-Fi</span></small></div><i></i><div><b><span lang="ko">MySQL내부, 안 되면 MySQL외부</span><span lang="en">Private first, then public</span></b><small><span lang="ko">저장해 둔 프로필을 순서대로 시도</span><span lang="en">Tries your saved profiles in order</span></small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band card-bg">
+      <div class="wrap secure">
+        <div>
+          <h2 lang="ko">누를 때만 보입니다</h2><h2 lang="en">Hidden until you ask</h2>
+          <p class="sub" lang="ko">비밀번호, 카드 번호, CVV는 가려진 채로 열립니다. 눈 아이콘을 눌러 확인하거나, 보지 않고 바로 복사할 수 있습니다.</p><p class="sub" lang="en">Passwords, card numbers and CVVs open masked. Tap the eye to check one, or copy it without revealing it.</p>
+          <ul class="points">
+            <li><h3 lang="ko">AES-256-GCM 암호화 저장</h3><h3 lang="en">AES-256-GCM encryption</h3><p lang="ko">비밀번호, 카드 번호, CVV를 암호화해 저장합니다. 키는 이 기기의 Keychain에만 있습니다.</p><p lang="en">Encrypts passwords, card numbers and CVVs before saving. The key stays in this device’s Keychain.</p></li>
+            <li><h3 lang="ko">Face ID, Touch ID 앱 잠금</h3><h3 lang="en">Face ID and Touch ID lock</h3><p lang="ko">앱을 벗어나면 다시 잠깁니다. 생체 인증이 안 될 때는 기기 암호로 엽니다.</p><p lang="en">Locks again when you leave the app. Your device passcode works as a fallback.</p></li>
+            <li><h3 lang="ko">광고와 분석 도구 없음</h3><h3 lang="en">No ads, no analytics</h3><p lang="ko">광고 SDK, 분석 SDK, 크래시 수집 도구를 넣지 않았습니다.</p><p lang="en">No advertising, analytics or crash-reporting SDKs.</p></li>
+          </ul>
+          <p class="tip" lang="ko"><b>설치했다면 먼저 켜 주세요.</b> 암호화 저장과 앱 잠금은 처음에 꺼져 있습니다. 설정 › 보안에서 켤 수 있습니다.</p>
+          <p class="tip" lang="en"><b>Turn these on first.</b> Encryption and the app lock are off by default. You’ll find both in Settings › 보안 (Security).</p>
+        </div>
+        <img class="shot" src="assets/shot-settings.jpg" alt="암호화 저장과 앱 잠금을 켜는 설정 화면" width="603" height="1311" loading="lazy">
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2 lang="ko">화면도 아이콘도 함께 바뀝니다</h2><h2 lang="en">The icon changes with the theme</h2>
+        <p class="sub" lang="ko">라이트, 다크, 자동 중에서 고르면 홈 화면의 앱 아이콘도 따라갑니다.</p><p class="sub" lang="en">Choose light, dark or automatic, and the Home Screen icon follows.</p>
+        <div class="modes">
+          <div class="mode l"><img class="ic" src="assets/icon.png" alt="" loading="lazy"><b><span lang="ko">라이트 모드</span><span lang="en">Light</span></b><img class="sc" src="assets/shot-list.jpg" alt="라이트 모드 목록 화면" width="603" height="1311" loading="lazy"></div>
+          <div class="mode d"><img class="ic" src="assets/icon-dark.png" alt="" loading="lazy"><b><span lang="ko">다크 모드</span><span lang="en">Dark</span></b><img class="sc" src="assets/shot-list-dark.jpg" alt="다크 모드 목록 화면" width="603" height="1311" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band card-bg">
+      <div class="wrap final">
+        <div><h2 lang="ko">이제 그만 외워도 됩니다</h2><h2 lang="en">You can stop memorizing now</h2><p class="muted" lang="ko">iPhone, iPad · iOS 17 이상</p><p class="muted" lang="en">iPhone and iPad · iOS 17 or later</p></div>
+        <div class="btns"><a class="btn" data-store href="download.html"><span class="if-live"><span lang="ko">App Store에서 받기</span><span lang="en">Get it on the App Store</span></span><span class="if-soon"><span lang="ko">출시 준비 중</span><span lang="en">Coming soon</span></span></a><a class="btn quiet" href="support.html"><span lang="ko">자주 묻는 질문</span><span lang="en">Read the FAQ</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <span>© 2026 JAE HYEOK SEO</span>
+      <a href="../"><span lang="ko">다른 앱</span><span lang="en">Other apps</span></a>
+      <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보 처리방침</span><span lang="en">Privacy Policy</span></a>
+    </div>
+  </footer>
+  <script>
+    // 첫 화면의 도어락 (예시 데이터)
+    (function () {
+      var D = [
+        { ko: ["회사 메일", "gildong.hong"], en: ["Work email", "gildong.hong"], v: "example-mail-000" },
+        { ko: ["우리집 Wi-Fi", "Home_5G, WPA3"], en: ["Home Wi-Fi", "Home_5G, WPA3"], v: "example-home" },
+        { ko: ["생활비 카드", "HONG GILDONG, 12/30"], en: ["Everyday card", "HONG GILDONG, 12/30"], v: "0000-0000-0000-0000" },
+        { ko: ["현관 도어락", "메모"], en: ["Front door lock", "Note"], note: { ko: "덮개를 열고 등록 버튼 누르기", en: "Open the cover, press Register" } },
+        { ko: ["NAS 관리자", "admin"], en: ["NAS admin", "admin"], v: "example-nas-0000" }
+      ];
+      var cur = 0, open = false, box = document.querySelector(".lock-screen"), rev = document.getElementById("reveal");
+      function draw() {
+        var l = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "ko", d = D[cur];
+        box.querySelector(".t").textContent = d[l][0];
+        box.querySelector(".s").textContent = d[l][1];
+        box.querySelector(".v").textContent = d.note ? d.note[l] : open ? d.v : "●".repeat(d.v.length);
+        rev.disabled = !!d.note; rev.style.opacity = d.note ? .45 : 1;
+        rev.setAttribute("aria-pressed", open);
+        rev.querySelector(".show").hidden = open; rev.querySelector(".hide").hidden = !open;
+        document.querySelectorAll(".pad [data-k]").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.k === cur); });
+      }
+      document.querySelectorAll(".pad [data-k]").forEach(function (b) {
+        b.addEventListener("click", function () { cur = +b.dataset.k; open = false; draw(); });
+      });
+      rev.addEventListener("click", function () { open = !open; draw(); });
+      new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+      draw();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secure Value — App Store</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/lang.js"></script>
+  <script src="assets/store.js"></script>
+  <!-- App Store ID는 assets/store.js 한 곳에서 관리합니다. 비어 있으면 다운로드 안내로 이동합니다. -->
+  <script>location.replace(APP_STORE_URL || "download.html");</script>
+</head>
+<body>
+  <main class="doc get">
+    <picture><source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icon.png" alt="" width="256" height="256"></picture>
+    <p><a data-store href="download.html"><span lang="ko">이동하지 않으면 여기를 누르세요</span><span lang="en">Tap here if nothing happens</span></a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secure Value 지원</title>
+  <meta name="title-ko" content="Secure Value 지원">
+  <meta name="title-en" content="Secure Value Support">
+  <meta name="description" content="Secure Value 자주 묻는 질문과 문의. FAQ and contact for Secure Value.">
+  <meta name="theme-color" content="#ebeff7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101728" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Secure Value 지원">
+  <meta property="og:description" content="Secure Value 자주 묻는 질문과 문의. FAQ and contact for Secure Value.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/lang.js"></script>
+  <script src="assets/store.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html"><picture><source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icon.png" alt="" width="256" height="256"></picture><span>Secure Value</span></a>
+      <nav class="nav">
+        <a href="index.html"><span lang="ko">소개</span><span lang="en">Home</span></a>
+        <a href="marketing.html"><span lang="ko">한눈에 보기</span><span lang="en">At a glance</span></a>
+        <a href="download.html"><span lang="ko">다운로드</span><span lang="en">Download</span></a>
+        <a href="support.html" aria-current="page"><span lang="ko">지원</span><span lang="en">Support</span></a>
+        <a href="privacy.html"><span lang="ko">개인정보</span><span lang="en">Privacy</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div lang="ko">
+      <h1>지원</h1>
+      <p class="muted">자주 묻는 질문을 먼저 확인해 보세요. 해결되지 않으면 이메일로 알려 주세요.</p>
+      <h2>자주 묻는 질문</h2>
+      <details><summary>내부와 외부 저장은 어떻게 다른가요?</summary><p><b>내부</b>는 이 기기에만 저장하며 서버가 필요 없습니다. <b>외부</b>는 직접 운영하는 MySQL 서버에 저장합니다. 외부에는 사설망·VPN용 MySQL내부와 공인 인터넷용 MySQL외부, 두 프로필을 따로 저장할 수 있습니다.</p></details>
+      <details><summary>저장 방식을 나중에 바꿀 수 있나요?</summary><p>설정 › 데이터베이스 › <b>다른 연결로 전환</b>에서 다시 고를 수 있습니다. 데이터는 자동으로 옮겨지지 않으며, 이전 저장 위치에 그대로 남습니다.</p></details>
+      <details><summary>MySQL 서버는 어떻게 준비하나요?</summary><p>앱은 서버를 제공하지 않습니다. 직접 운영하는 서버의 호스트, 포트, 사용자명, 비밀번호, 데이터베이스명을 입력하세요. 첫 연결 때 <b>passwords</b> 테이블을 만들기 때문에 계정에 SELECT, INSERT, UPDATE, DELETE, CREATE 권한이 필요합니다. 서버가 없다면 내부 저장을 이용해 주세요.</p></details>
+      <details><summary>MySQL 연결은 암호화되나요?</summary><p>아니요. 현재 서버 연결에는 TLS를 사용하지 않습니다. 사설망이나 VPN 안에서 연결하고, <b>패스워드 암호화 저장</b>을 함께 켜 두는 것을 권장합니다.</p></details>
+      <details><summary>암호화 저장은 무엇을 암호화하나요?</summary><p>설정 › 보안 › <b>패스워드 암호화 저장</b>을 켜면 그 뒤에 저장하는 비밀번호, 카드 번호, CVV를 AES-256-GCM으로 암호화합니다. 제목, 사용자명, 메모, 태그 등 나머지는 이 암호화 대상이 아닙니다. 켜기 전에 저장한 항목은 한 번 열어 다시 저장하면 암호화됩니다.</p></details>
+      <details><summary>비밀번호가 알 수 없는 긴 문자로 보여요</summary><p>암호화해서 저장한 항목을 암호화 설정이 꺼진 상태로 열면 암호문이 그대로 보입니다. 그 상태로 수정하거나 저장하지 말고, <b>패스워드 암호화 저장</b>을 다시 켠 뒤 여세요.</p></details>
+      <details><summary>다른 기기에서 같은 서버에 연결하면 비밀번호도 보이나요?</summary><p>암호화하지 않은 항목은 보입니다. 암호화한 비밀번호, 카드 번호, CVV는 저장한 기기에서만 풀 수 있습니다. 암호화 키가 그 기기의 Keychain에만 있고 옮겨지지 않기 때문입니다. 기기를 바꾸기 전에는 중요한 값을 따로 확인해 두세요.</p></details>
+      <details><summary>Face ID나 Touch ID 인증에 실패하면요?</summary><p>기기 암호를 입력해 열 수 있습니다. 앱 잠금은 설정 › 보안에서 켜고 끕니다.</p></details>
+      <details><summary>Wi-Fi 자동 전환은 무엇인가요?</summary><p>설정에서 현재 Wi-Fi를 지정해 두면, 그 Wi-Fi에 연결된 동안에는 MySQL내부만 사용합니다. 네트워크는 하나만 지정할 수 있습니다. iOS가 Wi-Fi 이름 확인에 위치 권한을 요구하므로 <b>앱을 사용하는 동안</b>을 허용해 주세요.</p></details>
+      <details><summary>데이터는 어떻게 백업하나요?</summary><p>내부 저장소에는 백업 기능이 없고 iCloud 백업에서도 제외됩니다. 앱을 지우거나 기기를 초기화하면 복구할 수 없습니다. 외부 저장소는 서버에서 직접 백업해 주세요.</p></details>
+      <details><summary>제 정보가 개발자에게 전송되나요?</summary><p>아니요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>을 참고해 주세요.</p></details>
+      <h2>문의하기</h2>
+      <div class="panel">
+        <p>개발자: 서재혁<br>이메일: <a href="mailto:jkoyt45@naver.com?subject=%5BSecure%20Value%5D%20%EB%AC%B8%EC%9D%98">jkoyt45@naver.com</a></p>
+        <p>아래 내용을 함께 적어 주시면 더 빨리 확인할 수 있습니다.</p>
+        <ul><li>기기 모델과 iOS 버전</li><li>앱 버전 (설정 화면 맨 아래)</li><li>문제가 생긴 화면과 순서</li></ul>
+        <p><b>비밀번호, 카드 번호, 서버 접속 정보는 보내지 마세요.</b> 스크린샷에 보인다면 가려 주세요.</p>
+      </div>
+    </div>
+    <div lang="en">
+      <h1>Support</h1>
+      <p class="muted">Check the FAQ first, and email us if it doesn’t help. The app interface is in Korean, so Korean menu names are shown as they appear.</p>
+      <h2>Frequently asked questions</h2>
+      <details><summary>What’s the difference between internal and external storage?</summary><p><b>내부 (internal)</b> stores everything on this device and needs no server. <b>외부 (external)</b> stores it on a MySQL server you run. You can save two profiles: MySQL내부 for a private network or VPN, and MySQL외부 for public internet access.</p></details>
+      <details><summary>Can I switch storage later?</summary><p>Yes, in Settings › 데이터베이스 › <b>다른 연결로 전환</b>. Data isn’t moved automatically; it stays where it was.</p></details>
+      <details><summary>How do I set up a MySQL server?</summary><p>The app doesn’t provide one. Enter the host, port, username, password and database name of a server you run. The app creates a <b>passwords</b> table on first connection, so the account needs SELECT, INSERT, UPDATE, DELETE and CREATE privileges. Without a server, use internal storage.</p></details>
+      <details><summary>Is the MySQL connection encrypted?</summary><p>No. Connections currently don’t use TLS. Connect over a private network or VPN, and keep <b>패스워드 암호화 저장</b> (encrypted storage) on.</p></details>
+      <details><summary>What does encrypted storage cover?</summary><p>With Settings › 보안 › <b>패스워드 암호화 저장</b> on, passwords, card numbers and CVVs you save from then on are encrypted with AES-256-GCM. Titles, usernames, notes, tags and other fields are not covered. To encrypt older items, open and save them again.</p></details>
+      <details><summary>A password shows as a long random string</summary><p>The item was saved encrypted, but encryption is now off, so you see the encrypted text. Don’t edit or save it in that state. Turn <b>패스워드 암호화 저장</b> back on and reopen it.</p></details>
+      <details><summary>Can another device read my passwords from the same server?</summary><p>Unencrypted items, yes. Encrypted passwords, card numbers and CVVs can only be read on the device that saved them, because the key stays in that device’s Keychain and isn’t transferred. Before changing devices, make sure you have your important values elsewhere.</p></details>
+      <details><summary>What if Face ID or Touch ID fails?</summary><p>You can use your device passcode instead. The app lock is in Settings › 보안.</p></details>
+      <details><summary>What is Wi-Fi auto-switching?</summary><p>Register your current Wi-Fi in Settings, and the app uses only MySQL내부 while connected to it. You can register one network. iOS requires location permission to read the Wi-Fi name, so please allow <b>While Using the App</b>.</p></details>
+      <details><summary>How do I back up my data?</summary><p>Internal storage has no backup feature and is excluded from iCloud backup. If you delete the app or erase the device, it can’t be recovered. For external storage, back up your own server.</p></details>
+      <details><summary>Is anything sent to the developer?</summary><p>No. See the <a href="privacy.html">Privacy Policy</a> for details.</p></details>
+      <h2>Contact</h2>
+      <div class="panel">
+        <p>Developer: Jaehyeok Seo<br>Email: <a href="mailto:jkoyt45@naver.com?subject=%5BSecure%20Value%5D%20Support">jkoyt45@naver.com</a></p>
+        <p>These details help us look into it faster:</p>
+        <ul><li>Device model and iOS version</li><li>App version (bottom of Settings)</li><li>The screen and the steps that led to the problem</li></ul>
+        <p><b>Please don’t send passwords, card numbers or server credentials.</b> Cover them in screenshots.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <span>© 2026 JAE HYEOK SEO</span>
+      <a href="../"><span lang="ko">다른 앱</span><span lang="en">Other apps</span></a>
+      <a href="support.html"><span lang="ko">지원</span><span lang="en">Support</span></a>
+      <a href="privacy.html"><span lang="ko">개인정보 처리방침</span><span lang="en">Privacy Policy</span></a>
+    </div>
+  </footer>
+</body>
+</html>
